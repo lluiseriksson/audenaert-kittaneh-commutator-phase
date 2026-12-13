@@ -1,27 +1,41 @@
-# Complete Phase Diagram, Fractional Operator Layer Cake Identity, Re-Entrant Window $[2, p_c]$, and Exact Large-$p$ Asymptotics for the Audenaert--Kittaneh Generalized Commutator Conjecture
+# Phase Structure, Fractional Operator Layer Cake Identity, Exact Large-p Asymptotics, and Single-Function Obstructions for the Audenaert-Kittaneh Generalized Commutator Conjecture
 
-Companion verification repository for the paper by **Lluis Eriksson** (Independent Researcher, Östersund, Sweden, `editor@airr.science`).
+**Author:** Lluis Eriksson (`editor@airr.science`) — Independent Researcher, Östersund, Sweden  
+**License:** Manuscript CC-BY-4.0 | Code & Lean 4 formalization MIT  
+**Release:** `v1.1.0`
 
-## Main Results
+## Overview
 
-For positive trace-class operators $A, B \ge 0$ on a separable Hilbert space $\mathcal{H}$ with $a = \operatorname{Tr} A$, $b = \operatorname{Tr} B$, $f_p(x) = x^p$ ($p \ne 0$; $f_0(x) = \log x$), and antiderivative $F_p(x) = \int_0^x f_p(y)\,dy$, we determine the global phase diagram of the optimal dimension-independent constant $c^*(p)$ in the Audenaert--Kittaneh (2012/2017) commutator inequality
-$$\|[B, f_p(A+B)]\|_1 \le c^*(p)\,|F_p(a+b) - F_p(a) - F_p(b)|:$$
+This repository contains the manuscript (`paper/main.tex`, `paper/main.pdf`) and three-layer reproducible verification suite for the Audenaert–Kittaneh Generalized Commutator Conjecture (Banach Center Publ. 112, 2017, Sec. 6, Conjecture 7):
+$$\|[B, f(A+B)]\|_1 \le c(f)\,\bigl|F(a+b) - F(a) - F(b)\bigr|, \qquad F(x) = \int_0^x f(y)\,dy.$$
 
-1. **Fractional Operator Layer Cake Identity (Theorem 1.1):** $(A+B)^p - B^p = \frac{\sin(\pi p)}{\pi}\int_0^\infty \frac{(A - sB)_+^p}{s^p(1+s)}\,ds$ for all $A, B \ge 0$ and $p \in (0, 1)$, extending the Cheng--Liu / Frenkel / Stottmeister ($p=0$) logarithmic layer cake representation.
-2. **Sublinear Finiteness & Tsallis Small Incremental Mixing (Theorem 1.2):** $1 \le c^*(p) \le \frac{\sin(\pi p)}{\pi p(1-p)} \le \frac{4}{\pi}$ across $p \in (0, 1)$ (converging to $1$ at both endpoints $0^+$ and $1^-$), implying dimension-free small incremental mixing for Tsallis entropies $S_q$ ($q = p+1 \in (1, 2]$); plus universal finiteness $c^*(p) \le \frac{p+1}{2(1-2^{-p})}$ for all $p > 0$ and the sharp convex-curve variational bound $\mathcal{J}_p^0[\mu] \le 1$.
-3. **Refutation of $c=1$ on $(1, 2) \cup (p_c, \infty)$ & Re-Entrant Window $[2, p_c]$ (Theorem 1.3):** Complete refutation on $(1, 2)$ via $(\frac{1}{p+1}-2^{-p})a^p > 0$ and $Q(3/2) = \frac{5(9+4\sqrt{2})\sqrt{2-\sqrt{2}}}{56} \approx 1.001596 > 1$; discovery of the re-entrant window $[2, p_c]$ with first-order transcendental boundary $p_c \approx 2.283732818340773866$ and rational $O(a^2)$ threshold $p = 5/2$; exact cubic bounds $1.009958 \approx \frac{(21+\sqrt{57})\sqrt{14\sqrt{57}-90}}{112} \le c^*(3) \le \frac{4}{3}$ (with rational witness $t = 9/16$, ratio squared $204687/200704 > 1$).
-4. **Exact Large-$p$ Asymptotic Law (Theorem 1.4):** $\lim_{p \to \infty} c^*(p)/\sqrt{p} = (2e)^{-1/2} \approx 0.42888194$ in all dimensions.
-5. **Negative-Exponent Blowup & Function-Class Obstructions (Theorem 1.5):** $c^*(p) = +\infty$ for all $p < 0$ via $k^{|p|}$ direct-sum scaling (while $d=2$ stays finite down to $p = -1/2$ with $c^*_2(-1/2) = (1+\sqrt{2})/2$); refutation of uniform constants over operator-monotone / Bernstein ($f_\lambda(x) = x/(x+\lambda)$) and concave increasing ($h_s(x) = \min(x, s)$) classes.
+### Main Results
+1. **Theorem 1.1 (Fractional Operator Layer Cake Identity):** For all $A, B \in \mathcal{S}_1(\mathcal{H})_+$ and $p \in (0, 1)$,
+   $$(A+B)^p - B^p = \frac{\sin(\pi p)}{\pi} \int_0^\infty \frac{(A - s B)_+^p}{s^p (1 + s)}\,ds,$$
+   with Bochner convergence in $\mathcal{B}(\mathcal{H})$ (and $\mathcal{S}_1(\mathcal{H})$ when $A^p \in \mathcal{S}_1$) and trace-norm commutator convergence for all $A, B \in \mathcal{S}_1(\mathcal{H})_+$.
+2. **Theorem 1.2 (Sublinear Finiteness, Tsallis SIM, All-p Finiteness, and Rank-One Exact Small-a Bound):**
+   - $1 \le c^*(p) \le C_p := \frac{\sin(\pi p)}{\pi p(1 - p)} \le \frac{4}{\pi}$ for all $p \in (0, 1)$, with $\lim_{p \to 0^+, 1^-} c^*(p) = 1$.
+   - Dimension-free small incremental mixing for Tsallis entropies $S_q(\rho) = (1 - \operatorname{Tr}\rho^q)/(q - 1)$ across all $q \in (1, 2]$.
+   - Universal finiteness $1 \le c^*(p) \le \frac{p+1}{2(1 - 2^{-p})}$ for all $p > 0$.
+   - Exact convex-curve bound $\mathcal{J}_p^0[\mu] \le 1$ (attained by $\mu_*(\tau) = \frac{1-\tau+\sqrt{1+\tau^2}}{2}$), implying $\|[B, (A+B)^p]\|_1 \le a b^p$ and $\limsup_{a \to 0^+} \|[B, (A+B)^p]\|_1 / T_p(a,b) \le 1$ for every rank-one $A$ and arbitrary $B \in \mathcal{S}_1(\mathcal{H})_+$ in any dimension.
+3. **Theorem 1.3 (Refutation on $(1, 2) \cup (p_c, \infty)$ and Certified Symmetric Sub-Unitary Window $[2, p_c]$):**
+   - Unconditional refutation on $(1, 2)$ ($Q(3/2) = \frac{5(9+4\sqrt{2})\sqrt{2-\sqrt{2}}}{56} \approx 1.001596 > 1$).
+   - Exact rational $O(a^2)$ threshold $p = 5/2$ and globally certified unique symmetric rank-one crossing $p_c \in [2.283732818340773866234917352386, 2.283732818340773866234917352387]$ (with $M_{\mathrm{sym}}(p) < 1$ on $(2, p_c)$ and $c^*(p) > 1$ on $(p_c, \infty)$).
+   - Exact cubic bounds $c^*_{\mathrm{sym}}(3) = \frac{(21+\sqrt{57})\sqrt{14\sqrt{57}-90}}{112} \approx 1.009958 \le c^*(3) \le 4/3$, with rational witness $t = 9/16$ ($R_3^2 = 204687/200704 > 1$).
+4. **Theorem 1.4 (Exact All-Dimension Large-p Asymptotics):** $\lim_{p \to \infty} c^*(p)/\sqrt{p} = (2e)^{-1/2}$ with an explicit non-asymptotic upper bound for all $p \ge 16$.
+5. **Theorem 1.5 (Negative-p Blowup and Single-Function Obstructions):**
+   - $c^*_{2k}(p) \ge k^{|p|} c^*_2(p) \to \infty$ for all $-1 < p < 0$, while $c^*_2(-1/2) = (1+\sqrt{2})/2$ and $c^*_2(p) \le \frac{8(p+1)}{1-2^p}$ on $(-1/2, 0)$.
+   - Oscillation blowup criterion and single-function blowup already in $d = 2$: $c^*_2(x/(1+x)) = +\infty$ and $c^*_2(\min(x, 1)) = +\infty$.
 
 ## Verification Layers
 
-| Layer | Artifact | Command |
-|---|---|---|
-| Layer 1 (`AST=(0,0,0)` zero-float + 65-digit `mpmath.iv`) | `python/verify_zero_float.py`, `artifacts/certificates.json` | `python python/verify_zero_float.py` |
-| Layer 2 (42 independent tests) | `tests/test_commutator_phase.py` | `pytest -W error -v tests/test_commutator_phase.py` |
-| Layer 3 (Pure-Init Lean 4.36.0, 0 `sorry`, 0 warnings) | `lean/AudenaertKittanehCommutator.lean` | `cd lean && lake build && lean -DwarningAsError=true AudenaertKittanehCommutator.lean` |
-| Layer 4 (LaTeX manuscript) | `paper/main.tex` | `cd paper && pdflatex main.tex` |
+```bash
+# Layer 1: Zero-float exact & 65-digit interval verifier (AST=(0,0,0))
+python python/verify_zero_float.py
 
-## License
+# Layer 2: Independent automated test suite (44 tests, zero warnings)
+pytest -W error -v tests/test_commutator_phase.py
 
-Code and Lean formalization: **MIT License**. Manuscript: **CC-BY-4.0**.
+# Layer 3: Pure-Init Lean 4.36.0 formalization of exact algebraic cores (29 theorems, 0 sorry, 0 warnings)
+cd lean && lake build && lean -DwarningAsError=true AudenaertKittanehCommutator.lean
+```

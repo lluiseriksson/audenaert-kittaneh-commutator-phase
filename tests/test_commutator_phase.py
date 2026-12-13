@@ -76,15 +76,17 @@ def test_verify_script_ast_zero_float() -> None:
 def test_certificates_json_exists_and_valid() -> None:
     assert CERT_JSON.is_file()
     data = json.loads(CERT_JSON.read_text(encoding="utf-8"))
-    assert data["cycle"] == 94
-    assert data["ast_audit"] == {
+    assert data["schema"] == "audenaert-kittaneh-commutator-phase-v1.1"
+    assert data["ast_hygiene"] == {
         "float_literals": 0,
         "float_calls": 0,
         "banned_imports": 0,
     }
     assert data["precision_dps"] == 65
-    assert data["theorem1_2_sublinear"]["leibniz_poly_k1_verified"] is True
-    assert data["theorem1_2_sublinear"]["variational_discriminant_identity_verified"] is True
+    assert data["theorem1_and_2"]["lemma22_dichotomy_verified"] is True
+    assert data["theorem1_and_2"]["leibniz_poly_k1_verified"] is True
+    assert data["theorem1_and_2"]["variational_discriminant_identity_verified"] is True
+    assert data["theorem1_and_2"]["variational_extremizer_mu_star_verified"] is True
 
 
 # --- Theorem 1: Fractional Operator Layer Cake Identity ---
@@ -188,6 +190,34 @@ def test_variational_discriminant_identity_and_bound() -> None:
 
 
 def test_qubit_exact_reduction_bound() -> None:
+    """Verify the corrected Lemma 2.2 exact dichotomy:
+    (i)  b <= 2*lambda_1*lambda_2  =>  ||[B, f(S)]||_1 <= b * |f(l1) - f(l2)| (attained at b1 = b/2)
+    (ii) 2*lambda_1*lambda_2 < b < l1  =>  rank-1 bound (attained uniquely at rank(A) = rank(B) = 1).
+    Explicitly tests the open regime lambda_2 < b < 2*lambda_1*lambda_2.
+    """
+    # Explicit witnesses in lambda_2 < b < 2*lambda_1*lambda_2:
+    # (l1=3/4, l2=1/4, b=3/10) and (l1=7/10, l2=3/10, b=7/20)
+    for l1, l2, b in [(0.75, 0.25, 0.30), (0.70, 0.30, 0.35)]:
+        assert l2 < b < 2.0 * l1 * l2
+        S = np.diag([l1, l2])
+        B = np.array([[b / 2.0, b / 2.0], [b / 2.0, b / 2.0]])
+        A = S - B
+        assert np.min(np.linalg.eigvalsh(A)) > 0.0
+        assert np.min(np.linalg.eigvalsh(B)) >= -1e-15
+        for p in (0.5, -0.5):
+            fS = np.diag([l1**p, l2**p])
+            comm = _trace_norm(B @ fS - fS @ B)
+            assert abs(comm - b * abs(l1**p - l2**p)) < 1e-12
+            # Strictly exceeds the rank-1 formula in this regime
+            rk1_formula = (
+                2.0
+                * math.sqrt(l1 * l2 * (l1 - b) * (b - l2))
+                * abs(l1**p - l2**p)
+                / (l1 - l2)
+            )
+            assert comm > rk1_formula + 1e-6
+
+    # Randomized verification of Lemma 2.2 + Jensen bound (Remark 4.1) across both regimes
     rng = np.random.default_rng(314)
     for p in (0.15, 0.5, 0.85):
         for _ in range(100):
@@ -195,16 +225,61 @@ def test_qubit_exact_reduction_bound() -> None:
             l2 = 1.0 - l1
             b = float(rng.uniform(0.001, 0.5))
             a = 1.0 - b
-            lo = max(0.0, b - l2)
-            hi = min(l1, b)
-            cands = [0.5 * b, 0.5 * (l1 - l2 + b), l1 * (b - l2) / (l1 - l2)]
-            r_sq = max(
-                (min(b1 * (b - b1), (l1 - b1) * (l2 - b + b1)) for b1 in cands if lo <= b1 <= hi),
-                default=0.0,
-            )
-            lhs = 2.0 * math.sqrt(max(r_sq, 0.0)) * (l1**p - l2**p)
+            if b <= 2.0 * l1 * l2:
+                lhs = b * (l1**p - l2**p)
+            else:
+                lhs = (
+                    2.0
+                    * math.sqrt(l1 * l2 * (l1 - b) * (b - l2))
+                    * (l1**p - l2**p)
+                    / (l1 - l2)
+                )
             rhs = (1.0 - a ** (p + 1.0) - b ** (p + 1.0)) / (p + 1.0)
             assert lhs <= rhs + 1e-12
+
+
+def test_theorem12d_rank1_operator_bound_and_extremizer_mu_star() -> None:
+    """Verify Theorem 1.2(d): for rank-1 A = a|psi><psi| and arbitrary B >= 0 in dim d,
+    (rho - tau*sigma)_+ has rank <= 1, so ||[B, (A+B)^p]||_1 <= a * b^p,
+    and mu_*(tau) = (1 - tau + sqrt(1 + tau^2))/2 attains exact J_p^0[mu_*] = 1.
+    """
+    rng = np.random.default_rng(1204)
+    for d in (2, 3, 4, 5):
+        psi = rng.normal(size=(d, 1)) + 1j * rng.normal(size=(d, 1))
+        psi /= np.linalg.norm(psi)
+        rho = psi @ psi.conj().T
+        Y = rng.normal(size=(d, d)) + 1j * rng.normal(size=(d, d))
+        sigma = Y @ Y.conj().T
+        sigma /= float(np.real(np.trace(sigma)))
+        for tau in (0.2, 1.0, 3.5):
+            ev = np.linalg.eigvalsh(rho - tau * sigma)
+            # At most one strictly positive eigenvalue (Weyl interlacing)
+            assert int(np.sum(ev > 1e-12)) <= 1
+        for p in (0.25, 0.5, 0.75):
+            for a in (1e-3, 0.05, 0.2):
+                A = a * rho
+                evS, ecS = np.linalg.eigh(A + sigma)
+                Sp = (ecS * (np.maximum(evS, 0.0) ** p)) @ ecS.conj().T
+                lhs = _trace_norm(sigma @ Sp - Sp @ sigma)
+                assert lhs <= a + 1e-12
+
+    # Exact extremizer mu_*(tau) = (1 - tau + sqrt(1 + tau^2))/2 attains J_p^0 = 1
+    p = 0.4
+    u_grid = np.exp(np.linspace(-25.0, 25.0, 8000))
+    # Change of variable tau = (1 - s^2)/(2s) with s = u/(u+1): integrand in u is u^(p-1)/(u+1)
+    denom_u = 2.0 * u_grid**2 + 2.0 * u_grid + 1.0
+    q_u = u_grid**2 / denom_u
+    one_m_q = (u_grid + 1.0) ** 2 / denom_u
+    r_u = (2.0 * u_grid + 1.0) ** 2 / (2.0 * denom_u)
+    one_m_r = 1.0 / (2.0 * denom_u)
+    W1 = 2.0 * r_u * np.sqrt(q_u * one_m_q) / (u_grid + q_u) ** 2
+    W2 = 2.0 * np.sqrt(r_u * one_m_r) / (u_grid + q_u)
+    W = np.minimum(W1, W2)
+    target_W = 1.0 / (u_grid * (u_grid + 1.0))
+    assert np.max(np.abs(W - target_W) / target_W) < 1e-14
+    # Integrate in log u: int (sin(pi p)/pi) u^p W(u) u d(log u)
+    val = (math.sin(math.pi * p) / math.pi) * float(np.trapezoid((u_grid ** (p + 1.0)) * W, np.log(u_grid)))
+    assert abs(val - 1.0) < 2e-3
 
 
 # --- Theorem 3: Refutation on (1, 2) and (p_c, inf), Re-Entrant Window [2, p_c] ---
@@ -257,11 +332,20 @@ def test_p_three_universal_upper_bound_four_thirds() -> None:
 
 def test_reentrant_window_critical_exponent_p_c() -> None:
     data = json.loads(CERT_JSON.read_text(encoding="utf-8"))
+    t3 = data["theorem3"]
     mp.mp.dps = 50
-    p_c_lo = mp.mpf(data["theorem3_refutation_reentrant"]["p_c_certified"]["lo"])
-    p_c_hi = mp.mpf(data["theorem3_refutation_reentrant"]["p_c_certified"]["hi"])
-    t_c = float(data["theorem3_refutation_reentrant"]["t_c_certified"]["lo"])
+    p_c_lo = mp.mpf(t3["p_c_rational_lo"])
+    p_c_hi = mp.mpf(t3["p_c_rational_hi"])
+    t_c = float(t3["t_c_certified"]["lo"])
     assert mp.mpf("2.283732818") < p_c_lo < p_c_hi < mp.mpf("2.283732819")
+    # Global unimodality & Envelope MVT keys certified
+    assert float(t3["global_unimodality_H_left_min_lo"]) > 0.2
+    assert float(t3["global_unimodality_H_right_max_hi"]) < -0.2
+    assert float(t3["global_concavity_d2Rds2_max_hi"]) < -8.0
+    assert float(t3["M_sym_dlog_on_2_to_202_max_hi"]) < 0.0
+    assert float(t3["M_sym_on_202_to_227_max_hi"]) < 1.0
+    assert float(t3["M_sym_dlog_on_227_to_230_min_lo"]) > 0.0
+    assert float(t3["dRdp_on_pc_to_5_2_x_sc_box_min_lo"]) > 0.0025
 
     # Strictly below 1 at p = 2.20 across t in (0, 1)
     for k in range(1, 50):
@@ -271,6 +355,30 @@ def test_reentrant_window_critical_exponent_p_c() -> None:
     # Strictly above 1 at p = 2.30 > p_c
     A_hi, B_hi = _rank1_pair(0.5, t_c)
     assert _comm_power_ratio(A_hi, B_hi, 2.30) > 1.0
+
+
+def test_certificates_json_strict_enclosures() -> None:
+    """Ensure every {lo, hi} interval enclosure in certificates.json has strict lo < hi."""
+    data = json.loads(CERT_JSON.read_text(encoding="utf-8"))
+    mp.mp.dps = 50
+    found = 0
+
+    def walk(obj: object) -> None:
+        nonlocal found
+        if isinstance(obj, dict):
+            if "lo" in obj and "hi" in obj:
+                lo_v = mp.mpf(obj["lo"])
+                hi_v = mp.mpf(obj["hi"])
+                assert lo_v < hi_v, f"Degenerate enclosure: {obj}"
+                found += 1
+            for v in obj.values():
+                walk(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                walk(v)
+
+    walk(data)
+    assert found >= 15
 
 
 def test_o_a2_rational_threshold_five_halves() -> None:
@@ -342,35 +450,61 @@ def test_d2_boundary_p_neg_half() -> None:
     assert abs(r - exact) < 2e-3
     assert r > 1.2
 
+    # Verify Regime (i) (b <= 2*l1*l2) ratio <= 1/sqrt(2) at p = -1/2
+    for b in (0.01, 0.1, 0.25, 0.35, 0.49):
+        c = math.sqrt(1.0 - 2.0 * b)
+        l1, l2 = 0.5 * (1.0 + c), 0.5 * (1.0 - c)
+        lhs = b * (l2 ** (-0.5) - l1 ** (-0.5))
+        rhs = 2.0 * (math.sqrt(b) + math.sqrt(1.0 - b) - 1.0)
+        assert lhs / rhs <= 1.0 / math.sqrt(2.0) + 1e-12
+
+    # Verify uniform finiteness bound c*_2(p) <= 8*(p+1)/(1 - 2^p) on (-1/2, 0)
+    rng = np.random.default_rng(505)
+    for p in (-0.45, -0.25, -0.05):
+        bound = 8.0 * (p + 1.0) / (1.0 - 2.0**p)
+        for _ in range(80):
+            X = rng.normal(size=(2, 2)) + 1j * rng.normal(size=(2, 2))
+            Y = rng.normal(size=(2, 2)) + 1j * rng.normal(size=(2, 2))
+            A_r = X @ X.conj().T
+            B_r = Y @ Y.conj().T
+            assert _comm_power_ratio(A_r, B_r, p) <= bound + 1e-10
+
 
 @pytest.mark.parametrize("lam", [1.0, 0.1, 0.01, 0.001])
-def test_operator_monotone_resolvent_obstruction(lam: float) -> None:
-    # f_lam(x) = x/(x+lam), F_lam(a+b)-F_lam(a)-F_lam(b) = lam * log((a+lam)(b+lam)/(lam(a+b+lam)))
+def test_operator_monotone_single_function_x_over_1_plus_x(lam: float) -> None:
+    # Single function f_1(x) = x/(1+x) at unnormalized trace a = b = 1/(2*lam)
     c = 4.0 * lam * (lam + 1.0)
     x_star = c / (2.0 * c + 1.0)
     t_star = 1.0 - x_star
-    A, B = _rank1_pair(0.5, t_star)
+    A_n, B_n = _rank1_pair(0.5, t_star)
+    A = A_n / lam
+    B = B_n / lam
+    a = 0.5 / lam
     ev, ec = np.linalg.eigh(A + B)
-    fS = (ec * (ev / (ev + lam))) @ ec.conj().T
+    fS = (ec * (ev / (ev + 1.0))) @ ec.conj().T
     lhs = _trace_norm(B @ fS - fS @ B)
-    rhs = lam * math.log(((0.5 + lam) ** 2) / (lam * (1.0 + lam)))
+    # F_1(x) = x - log(1+x), so |F_1(2a) - 2*F_1(a)| = log((1+a)^2 / (1+2a))
+    rhs = math.log(((1.0 + a) ** 2) / (1.0 + 2.0 * a))
     ratio = lhs / rhs
-    exact = 1.0 / (
-        2.0 * (2.0 * lam + 1.0) * math.sqrt(lam * (lam + 1.0)) * math.log(((0.5 + lam) ** 2) / (lam * (1.0 + lam)))
-    )
+    w = 1.0 / (4.0 * lam * (lam + 1.0))
+    exact = w / (math.sqrt(1.0 + w) * math.log(1.0 + w))
     assert abs(ratio - exact) < 1e-10
     assert ratio > 1.0
 
 
 @pytest.mark.parametrize("s", [0.2, 0.05, 0.01])
-def test_concave_hinge_obstruction(s: float) -> None:
-    # h_s(x) = min(x, s), rank-1 a=b=1/2, t = (1 - s)^2
+def test_concave_hinge_single_function_min_x_1(s: float) -> None:
+    # Single function h_1(x) = min(x, 1) at unnormalized trace a = b = 1/(2*s)
     t = (1.0 - s) ** 2
-    A, B = _rank1_pair(0.5, t)
+    A_n, B_n = _rank1_pair(0.5, t)
+    A = A_n / s
+    B = B_n / s
     ev, ec = np.linalg.eigh(A + B)
-    fS = (ec * np.minimum(ev, s)) @ ec.conj().T
+    fS = (ec * np.minimum(ev, 1.0)) @ ec.conj().T
     lhs = _trace_norm(B @ fS - fS @ B)
-    rhs = 0.5 * s * s
+    # H_1(x) = x^2/2 (x<=1) and x - 1/2 (x>=1); for a = 1/(2s) > 1:
+    # H_1(2a) - 2*H_1(a) = (2a - 1/2) - 2*(a - 1/2) = 1/2
+    rhs = 0.5
     ratio = lhs / rhs
     exact = math.sqrt(2.0 / s - 1.0) / 2.0
     assert abs(ratio - exact) < 1e-10

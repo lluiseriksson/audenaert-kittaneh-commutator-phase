@@ -275,6 +275,35 @@ theorem neg_half_boundary_gt_six_fifths :
     2 * (5 * 5) = 50 ∧ 7 * 7 = 49 ∧ 50 > 49 := by
   decide
 
+/-- Exact integer certificate for the Regime (i) (b <= 2*lambda_1*lambda_2) bound
+    at p = -1/2: 2 - sqrt(2) < 1/sqrt(2)  <=>  2*sqrt(2) < 3  <=>  8 < 9. -/
+theorem neg_half_regime1_constant_gap :
+    2 * (2 * 2) = 8 ∧ 3 * 3 = 9 ∧ 8 < 9 := by
+  decide
+
+/-- Exact algebraic dichotomy for Lemma 2.2 (2x2 rank-one reduction):
+    With b_1* = l1*(b - l2)/(l1 - l2), clearing 2*(l1 - l2) gives
+      2*(l1 - l2)*b_1* - b*(l1 - l2) = b*(l1 + l2) - 2*l1*l2
+    and
+      (l1 - l2 + b)*(l1 - l2) - 2*(l1 - l2)*b_1* = (l1 + l2 - b)*(l1 + l2) - 2*l1*l2.
+    For l1 + l2 = 1 and b <= 1/2, the crossover between r_max = b/2 and rank-1 optimality
+    occurs at the exact boundary b = 2*l1*l2. -/
+theorem lemma22_exact_dichotomy_signs (l1 l2 b : Int) :
+    (2 * l1 * (b - l2) - b * (l1 - l2) = b * (l1 + l2) - 2 * l1 * l2)
+    ∧ ((l1 - l2 + b) * (l1 - l2) - 2 * l1 * (b - l2) = (l1 + l2 - b) * (l1 + l2) - 2 * l1 * l2) := by
+  grind
+
+/-- Exact algebraic extremizer identity for Theorem 1.2(d):
+    With D = 2*u^2 + 2*u + 1, q = u^2 / D, and r = (2*u + 1)^2 / (2*D),
+    both the SoS residual u^2*D - D*u^2 vanishes and r*(u, q) = r identically
+    (cleared by 2*D^2). -/
+theorem variational_extremizer_exact_identity (u : Int) :
+    let D := 2 * u * u + 2 * u + 1
+    let q := u * u
+    (u * D + q) * (u * D + q) * 2
+      = (2 * u + 1) * (2 * u + 1) * (u * u * D + (2 * u + 1) * q) := by
+  grind
+
 /-- Exact algebraic factorization for the operator-monotone resolvent f_lam(x) = x/(x+lam)
     at a = b = 1/2: with c = 4*lam*(lam + 1), c*(c + 1) = 4*lam*(lam + 1)*(2*lam + 1)^2. -/
 theorem resolvent_rank1_factorization (lam : Int) :
@@ -295,8 +324,10 @@ theorem concave_hinge_obstruction_certs :
 
 #print axioms variational_discriminant_nonneg
 #print axioms variational_rstar_identity
+#print axioms variational_extremizer_exact_identity
 #print axioms qubit_offdiag_amgm
 #print axioms qubit_psd_box_intersection
+#print axioms lemma22_exact_dichotomy_signs
 #print axioms dominant_eigenvalue_min_bound
 #print axioms four_ab_le_sq_sum
 #print axioms refutation_p_three_halves_algebraic
@@ -308,6 +339,7 @@ theorem concave_hinge_obstruction_certs :
 #print axioms leibniz_k2_pos
 #print axioms euler_right_margin_pos
 #print axioms neg_half_boundary_gt_six_fifths
+#print axioms neg_half_regime1_constant_gap
 #print axioms resolvent_rank1_factorization
 #print axioms concave_hinge_obstruction_certs
 
