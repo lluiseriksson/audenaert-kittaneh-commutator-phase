@@ -2,7 +2,7 @@
 
 **Author:** Lluis Eriksson (`editor@airr.science`) — Independent Researcher, Östersund, Sweden  
 **License:** Manuscript CC-BY-4.0 | Code & Lean 4 formalization MIT  
-**Release:** `v1.2.0`
+**Release:** `v1.2.1`
 
 ## Overview
 

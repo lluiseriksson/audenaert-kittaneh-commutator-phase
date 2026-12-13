@@ -5,7 +5,7 @@
     "float_literals": 0
   },
   "precision_dps": 65,
-  "schema": "audenaert-kittaneh-commutator-phase-v1.1",
+  "schema": "audenaert-kittaneh-commutator-phase-v1.2",
   "theorem1_and_2": {
     "C_p_table": {
       "1/10": {

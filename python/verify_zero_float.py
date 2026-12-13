@@ -214,7 +214,7 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
          establishing R_p(1/2, s_c^2) > 1 for ALL p in (p_c, 5/2] with zero gap!
     4. Exact p = 3 symmetric constant c*_{sym}(3) = (21+sqrt(57))sqrt(14sqrt(57)-90)/112,
        rational witness t = 9/16 giving R_3(1/2, 9/16)^2 = 204687/200704 > 1,
-       and universal upper bound c*(3) <= 4/3.
+       and universal upper bound c*(3) <= 8/7.
     """
     # (1) Q(3/2) exact integer proof: 2 * 775^2 = 1201250 > 1179396 = 1086^2
     assert 2 * (775**2) == 1201250
@@ -598,7 +598,7 @@ def main() -> None:
     ast_stats = check_ast_zero_float(script_path)
 
     payload = {
-        "schema": "audenaert-kittaneh-commutator-phase-v1.1",
+        "schema": "audenaert-kittaneh-commutator-phase-v1.2",
         "ast_hygiene": ast_stats,
         "precision_dps": 65,
         "theorem1_and_2": cert_lemma22_and_theorem1_2(),

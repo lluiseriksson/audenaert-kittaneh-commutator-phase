@@ -76,7 +76,7 @@ def test_verify_script_ast_zero_float() -> None:
 def test_certificates_json_exists_and_valid() -> None:
     assert CERT_JSON.is_file()
     data = json.loads(CERT_JSON.read_text(encoding="utf-8"))
-    assert data["schema"] == "audenaert-kittaneh-commutator-phase-v1.1"
+    assert data["schema"] == "audenaert-kittaneh-commutator-phase-v1.2"
     assert data["ast_hygiene"] == {
         "float_literals": 0,
         "float_calls": 0,
