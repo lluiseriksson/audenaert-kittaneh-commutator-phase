@@ -34,6 +34,7 @@
     "leibniz_poly_k2_verified": true,
     "lemma22_dichotomy_verified": true,
     "mid_interval_1_5_to_4_5_min_margin_lo": "0.006894632982607469",
+    "mid_interval_boxes": 600,
     "right_interval_4_5_to_1_poly_at_4_5": "6/25",
     "variational_discriminant_identity_verified": true,
     "variational_extremizer_mu_star_verified": true
@@ -56,8 +57,7 @@
     "R_at_p_hi_s_hat_minus_1_lo": "2.03819588504e-33",
     "box_counts": {
       "dRdp_boxes": 400,
-      "envelope_MVT_boxes": 50,
-      "mid_M_p_boxes": 600
+      "envelope_MVT_boxes": 50
     },
     "dRdp_on_pc_to_5_2_x_sc_box_min_lo": "0.002559108748676398",
     "global_concavity_d2Rds2_max_hi": "-6.521785486487903",
@@ -76,6 +76,8 @@
     "p3_universal_upper_bound": "4/3",
     "p_c_rational_hi": "2.283732818340773866234917352387",
     "p_c_rational_lo": "2.283732818340773866234917352386",
+    "s_c_bracket_H_at_s_hi_max_hi": "-7.06367384766e-37",
+    "s_c_bracket_H_at_s_lo_min_lo": "5.02023577995e-37",
     "s_c_certified": {
       "hi": "0.71823000492336749571542740898",
       "lo": "0.71823000492336749571542740897"

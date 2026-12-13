@@ -190,6 +190,7 @@ def cert_lemma22_and_theorem1_2() -> dict:
         "leibniz_poly_k2_verified": True,
         "euler2_left_interval_0_to_1_5_max_hi": mp.nstr(max_left_hi, 16),
         "mid_interval_1_5_to_4_5_min_margin_lo": mp.nstr(min_mid_lo, 16),
+        "mid_interval_boxes": n_mid,
         "right_interval_4_5_to_1_poly_at_4_5": str(val_4_5),
         "C_p_table": cp_table,
         "variational_discriminant_identity_verified": True,
@@ -450,6 +451,10 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
 
     # Bracket s_c = s*(p_c) across [p_lo_rat, p_hi_rat]
     s_lo, s_hi = bracket_s_star(mp.mpf(p_lo_iv.a), mp.mpf(p_hi_iv.b), 120)
+    p_bracket_iv = iv.mpf([p_lo_iv.a, p_hi_iv.b])
+    h_at_slo_min_lo = mp.mpf(H_ds_iv(p_bracket_iv, iv.mpf(s_lo)).a)
+    h_at_shi_max_hi = mp.mpf(H_ds_iv(p_bracket_iv, iv.mpf(s_hi)).b)
+    assert h_at_slo_min_lo > 0 and h_at_shi_max_hi < 0
     s_c_box = iv.mpf([s_lo, s_hi])
     t_c_box = s_c_box * s_c_box
 
@@ -501,12 +506,13 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
         "p_c_rational_lo": _format_scaled_int(p_lo_int, 30),
         "p_c_rational_hi": _format_scaled_int(p_hi_int, 30),
         "s_c_certified": iv_enclosure(s_c_box, 29),
+        "s_c_bracket_H_at_s_lo_min_lo": mp.nstr(h_at_slo_min_lo, 12),
+        "s_c_bracket_H_at_s_hi_max_hi": mp.nstr(h_at_shi_max_hi, 12),
         "t_c_certified": iv_enclosure(t_c_box, 29),
         "s_hat_rational_witness": _format_scaled_int(int(mp.nint(s_cur * scale30)), 30),
         "one_minus_M_sym_at_p_lo_min_lo": mp.nstr(1 - mp.mpf(m_plo_iv.b), 12),
         "R_at_p_hi_s_hat_minus_1_lo": mp.nstr(mp.mpf(r_phi_rat_iv.a) - 1, 12),
         "box_counts": {
-            "mid_M_p_boxes": 600,
             "envelope_MVT_boxes": 50,
             "dRdp_boxes": 400,
         },
