@@ -109,7 +109,7 @@ $-1 < p < -1/2$ & $+\infty$ & $+\infty$ & Rank-1 $2 \times 2$ blowup as $t \to 1
 $p = -1/2$ & $(1+\sqrt{2})/2 \approx 1.2071$ & $+\infty$ & $d=2$ boundary; $k^{1/2}$ in $d=2k$ \\
 $-1/2 < p < 0$ & Finite ($\le \frac{8(p+1)}{1-2^p}$) & $+\infty$ & Direct sum $k^{|p|} \to \infty$ (Thm.~\ref{thm:negative}) \\
 $p = 0$ ($\log x$) & $1$ & $1$ \cite{stottmeister2026} & Critical boundary (von Neumann) \\
-$0 < p < 1$ & $\le C_p$ ($=1$ on $b \le 2\lambda_1\lambda_2$, $s \ge \frac{w}{2}$) & $1 \le c^*(p) \le \frac{\sin(\pi p)}{\pi p(1-p)} \le \frac{4}{\pi}$ & Fractional Layer Cake (Thms.~\ref{thm:layercake}, \ref{thm:sublinear}) \\
+$0 < p < 1$ & $\le C_p$ ($=1$ on $b \le 2\lambda_1\lambda_2$, Rem.~\ref{sec:shifted_log}) & $1 \le c^*(p) \le \frac{\sin(\pi p)}{\pi p(1-p)} \le \frac{4}{\pi}$ & Fractional Layer Cake (Thms.~\ref{thm:layercake}, \ref{thm:sublinear}) \\
 $p = 1$ & $1$ & $1$ \cite{audenaertkittaneh2012} & Exact submultiplicative bound \\
 $1 < p < 2$ & $> 1$ (refuted) & $> 1$, finite & Term $(\frac{1}{p+1}-2^{-p})a^p > 0$ (Thm.~\ref{thm:refutation}) \\
 $p = 2$ & $1$ & $1$ \cite{audenaertkittaneh2012} & Exact quadratic expansion \\
@@ -192,11 +192,14 @@ with an explicit rational witness at $a = b = 1/2$, $t = 9/16$ satisfying $R_3(1
 \end{theorem}
 
 \begin{theorem}[Exact All-Dimension Large-$p$ Asymptotic Law]\label{thm:asymp}
-The optimal dimension-independent constant $c^*(p)$ satisfies the exact asymptotic law
+For every fixed dimension $d \ge 2$ and for the all-dimension supremum $c^*(p)$,
 \begin{equation}\label{eq:large_p_law}
-\lim_{p \to \infty} \frac{c^*(p)}{\sqrt{p}} = \frac{1}{\sqrt{2e}} \approx 0.4288819424803534.
+\lim_{p \to \infty} \frac{c^*_d(p)}{\sqrt{p}} = \lim_{p \to \infty} \frac{c^*(p)}{\sqrt{p}} = \frac{1}{\sqrt{2e}} \approx 0.4288819424803534.
 \end{equation}
-Moreover, the proof yields an explicit non-asymptotic upper bound valid for every $p \ge 16$ (see Section~\ref{sec:asymp}).
+Moreover, for every $p \ge 16$,
+\[
+c^*(p) \le \max\!\left(4,\; \frac{8(p+1)\sqrt{\log p}}{\sqrt{2}\,p},\; \frac{p + 1}{1 - p^{-1} - 2^{-p-1}}\frac{e^{-p/(2p+1)}}{\sqrt{2p+1}}\right) + 2(p+1)\!\left(\frac{2\log p}{p}\right)^p.
+\]
 \end{theorem}
 
 \begin{theorem}[Negative-Exponent Blowup and Single-Function Obstructions]\label{thm:negative}
@@ -204,11 +207,11 @@ Moreover, the proof yields an explicit non-asymptotic upper bound valid for ever
 \begin{enumerate}[label=(\alph*)]
 \item \emph{Dimensional blowup for all $-1 < p < 0$.} For every $p \in (-1, 0)$ and every $k \in \N$, the $k$-fold scaled direct sum in dimension $d = 2k$ satisfies $c^*_{2k}(p) \ge k^{|p|} c^*_2(p) \to +\infty$ as $k \to \infty$, whence $c^*(p) = +\infty$ for all $p \in (-1, 0)$. In contrast, for fixed dimension $d = 2$ (with $A + B > 0$), one has $c^*_2(p) = +\infty$ when $-1 < p < -1/2$, whereas $c^*_2(-1/2) = (1+\sqrt{2})/2 \approx 1.20710678 < \infty$ (attained as a supremum in the limit $t \to 1^-$) and $c^*_2(p) \le \frac{8(p+1)}{1 - 2^p} < \infty$ for every $p \in (-1/2, 0)$.
 \item \emph{Oscillation blowup criterion.} If $f: (0, \infty) \to \R$ is integrable near $0$ with $F(1) - 2F(1/2) \ne 0$ and satisfies $\limsup_{u \to 0^+} |f(3u) - f(u)| = +\infty$, then \eqref{eq:SIM2} fails for every finite dimension-independent constant $c$.
-\item \emph{Single-function blowup for operator-monotone and concave increasing functions in $d = 2$.} Even a single bounded operator-monotone (Bernstein) function or a single concave increasing $1$-Lipschitz function fails \eqref{eq:SIM2} already in $d = 2$:
+\item \emph{Single-function blowup for complete Bernstein and concave nondecreasing functions in $d = 2$.} Even a single bounded operator-monotone (complete Bernstein) function or a single concave nondecreasing $1$-Lipschitz function fails \eqref{eq:SIM2} already in $d = 2$:
 \begin{equation}\label{eq:single_func_blowup}
 c^*_2\!\left(\frac{x}{1 + x}\right) = +\infty \qquad \text{and} \qquad c^*_2\bigl(\min(x, 1)\bigr) = +\infty.
 \end{equation}
-Equivalently, even restricted to trace-normalized pairs $\Tr(A + B) = 1$ in $d = 2$ rank one at $a = b = 1/2$, the rescaled families $f_\lambda(x) = x/(x + \lambda)$ ($\lambda > 0$) and $h_s(x) = \min(x, s)$ ($0 < s < 1/2$) satisfy
+In particular, even restricted to trace-normalized pairs $\Tr(A + B) = 1$ in $d = 2$ rank one at $a = b = 1/2$, the rescaled families $f_\lambda(x) = x/(x + \lambda)$ ($\lambda > 0$) and $h_s(x) = \min(x, s)$ ($0 < s < 1/2$) satisfy
 \begin{equation}\label{eq:resolvent_obstruction}
 c^*_{2,\,\Tr=1}(f_\lambda) \ge \frac{1}{2(2\lambda + 1)\sqrt{\lambda(\lambda + 1)}\,\log\frac{(1/2 + \lambda)^2}{\lambda(1 + \lambda)}} > 1 \quad (\forall \lambda > 0),
 \end{equation}
@@ -410,7 +413,7 @@ since $p^2 + 2p - 2 \ge (4/5)^2 + 8/5 - 2 = 6/25 > 0$ (formalized in Lean as \te
 \end{enumerate}
 This proves \eqref{eq:sublinear_bound}. By Euler's reflection formula, $C_p = \frac{1}{\Gamma(1+p)\Gamma(2-p)}$; strict log-convexity of $\Gamma$ implies that $C_p$ is symmetric about $p = 1/2$ and strictly unimodal on $(0, 1)$, attaining its maximum $C_{1/2} = 4/\pi$ and tending to $1$ as $p \to 0^+$ and $p \to 1^-$. Finally, evaluating \eqref{eq:rk1_formula} at $t = 1/2$ as $a \to 0^+$ yields $\lim_{a \to 0^+} R_p(a, 1/2) = 1$, establishing $c^*(p) \ge 1$ for all $p > 0$.
 
-For part (b), let $q = p + 1 \in (1, 2]$, $A = a\rho_1$, $B = b\rho_2$ ($a + b = 1$), and $\bar{\rho}(t) = A + e^{itH} B e^{-itH}$. Since $t \mapsto \bar{\rho}(t)$ is norm-$C^1$ in $\cS_1(\cH)$ with $\bar{\rho}'(0) = i[H, B]$ and $\rho \mapsto \Tr(\rho^q)$ is Fr\'echet differentiable on $\cS_1(\cH)_+$ for all $q > 1$ (with derivative $q\Tr(\rho^{q-1}\,\cdot\,)$), differentiating $\Tr(\bar{\rho}(t)^q)$ at $t = 0$ gives
+For part (b), let $q = p + 1 \in (1, 2]$, $A = a\rho_1$, $B = b\rho_2$ ($a + b = 1$), and $\bar{\rho}(t) = A + e^{itH} B e^{-itH}$. Restricting the $C^1$ Schatten-norm functional $X \mapsto \|X\|_q^q$ on $\cS_q(\cH)$ (which contains $\cS_1(\cH)$ continuously) to the norm-$C^1$ positive curve $t \mapsto \bar{\rho}(t) \in \cS_1(\cH)_+$ with $\bar{\rho}'(0) = i[H, B]$ gives $\left.\frac{d}{dt}\Tr(\bar{\rho}(t)^q)\right|_{t=0} = q\Tr((A+B)^{q-1}\,i[H, B])$, whence
 \[
 \left.\frac{d}{dt} S_q(\bar{\rho}(t))\right|_{t=0} = -\frac{q}{q - 1}\Tr\bigl((A+B)^{q-1}\, i[H, B]\bigr) = -\frac{i q}{q - 1}\Tr\bigl(H\,[B, (A+B)^{q-1}]\bigr).
 \]
@@ -534,7 +537,7 @@ The sign of $\partial_s R_p(1/2, s^2)$ coincides with that of $H(p, s) := p(1 - 
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Global unimodality in $s$:} across all $p \in [2, 5/2]$, $H(p, s) \ge 0.24995 > 0$ on $s \in [0, 0.68]$, $H(p, s) \le -0.27167 < 0$ on $s \in [0.75, 1]$, and $\partial_{ss} R_p(1/2, s^2) \le -6.521 < 0$ on $s \in [0.68, 0.75]$. Hence for every $p \in [2, 5/2]$, $s \mapsto R_p(1/2, s^2)$ has a unique global maximizer $s^*(p) \in (0.68, 0.75)$, and $M_{\mathrm{sym}}(p) := R_p(1/2, s^*(p)^2)$ is smooth with Envelope derivative $M_{\mathrm{sym}}'(p) = \partial_p R_p(1/2, s^*(p)^2)$.
 \item \emph{Sub-unitarity on $(2, 2.27]$:} bracketing $s^*(p)$ via sign changes of $H$ certifies $\frac{d}{dp}\log M_{\mathrm{sym}}(p) \le -0.001555 < 0$ throughout $[2, 2.02]$ (so $M_{\mathrm{sym}}(p) < M_{\mathrm{sym}}(2) = 1$ on $(2, 2.02]$), and the Envelope Mean Value Theorem across $50$ subintervals certifies $M_{\mathrm{sym}}(p) \le 0.9999771 < 1$ on $[2.02, 2.27]$.
-\item \emph{Unique crossing $p_c$ and monotonicity to $5/2$:} on $[2.27, 2.30]$, $\frac{d}{dp}\log M_{\mathrm{sym}}(p) \ge 0.002085 > 0$ strictly, while $M_{\mathrm{sym}}(2.27) \le 0.9999771 < 1$ and $M_{\mathrm{sym}}(2.30) \ge R_{23/10}(1/2, \hat{s}^2) > 1.000052 > 1$, proving that $M_{\mathrm{sym}}(p)$ crosses $1$ at a unique point $p_c \in (2.27, 2.30)$. Explicit rational endpoints $p_{\mathrm{lo}}$ and $p_{\mathrm{hi}} = p_{\mathrm{lo}} + 10^{-30}$ (given by the endpoints of \eqref{eq:pc_val}) satisfy $M_{\mathrm{sym}}(p_{\mathrm{lo}}) < 1$ (certified in \texttt{certificates.json}) and $R_{p_{\mathrm{hi}}}(1/2, \hat{s}^2) > 1$ at rational $\hat{s} = 0.718230004923367495715427408973$, enclosing $p_c$ in \eqref{eq:pc_val} and $s_c := s^*(p_c) \in [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$. Finally, 400-box 65-digit interval arithmetic certifies $\partial_p R_p(1/2, s^2) \ge 0.002559 > 0$ across the entire rectangle $[p_{\mathrm{lo}}, 5/2] \times [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ (covering the exact critical point $s_c$).
+\item \emph{Unique crossing $p_c$ and monotonicity to $5/2$:} on $[2.27, 2.30]$, $\frac{d}{dp}\log M_{\mathrm{sym}}(p) \ge 0.002085 > 0$ strictly, while $M_{\mathrm{sym}}(2.27) \le 0.9999771 < 1$ and $M_{\mathrm{sym}}(2.30) \ge R_{23/10}(1/2, \hat{s}^2) > 1.000052 > 1$, proving that $M_{\mathrm{sym}}(p)$ crosses $1$ at a unique point $p_c \in (2.27, 2.30)$. Explicit rational endpoints $p_{\mathrm{lo}}$ and $p_{\mathrm{hi}} = p_{\mathrm{lo}} + 10^{-30}$ (given by the endpoints of \eqref{eq:pc_val}) satisfy $1 - M_{\mathrm{sym}}(p_{\mathrm{lo}}) > 0$ and $R_{p_{\mathrm{hi}}}(1/2, \hat{s}^2) - 1 > 0$ (both margins emitted explicitly as strictly positive numbers in \texttt{certificates.json}) at rational $\hat{s} = 0.718230004923367495715427408973$, enclosing $p_c$ in \eqref{eq:pc_val} and $s_c := s^*(p_c) \in [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$. Finally, 400-box 65-digit interval arithmetic certifies $\partial_p R_p(1/2, s^2) \ge 0.002559 > 0$ across the entire rectangle $[p_{\mathrm{lo}}, 5/2] \times [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ (covering the exact critical point $s_c$).
 \end{enumerate}
 Therefore $M_{\mathrm{sym}}(p) < 1$ for every $p \in (2, p_c)$, while $M_{\mathrm{sym}}(p) \ge R_p(1/2, s_c^2) > R_{p_c}(1/2, s_c^2) = 1$ for every $p \in (p_c, 5/2]$. Combined with the $a \to 0^+$ refutation for $p > 5/2$, this proves $c^*(p) > 1$ unconditionally for all $p \in (p_c, \infty)$ and $\inf\{p > 2 : c^*(p) > 1\} \in [2, p_c]$.
 
@@ -683,7 +686,7 @@ Second, consider the concave increasing hinge $h_s(x) = \min(x, s)$ with $0 < s 
 
 All computational and formal algebraic claims in this paper are backed by a three-layer reproducible verification suite in the public MIT repository
 \begin{center}
-\url{https://github.com/lluiseriksson/audenaert-kittaneh-commutator-phase} \quad (tag \texttt{v1.1.2}):
+\url{https://github.com/lluiseriksson/audenaert-kittaneh-commutator-phase} \quad (tag \texttt{v1.1.3}):
 \end{center}
 \begin{enumerate}
 \item \textbf{Zero-float exact and 65-digit interval verifier (\texttt{python/verify\_\allowbreak{}zero\_\allowbreak{}float.py}):} Verified to have AST hygiene \texttt{(0, 0, 0)} (zero floating-point literals, zero \texttt{float()} calls, zero floating-point numerical libraries). Uses exclusively \texttt{fractions.Fraction}, \texttt{sympy} (including symbolic verification of $\partial_s R$, $\partial_{ss} R$, and $\partial_p \log R$), and 65-digit \texttt{mpmath.iv} interval arithmetic to certify the Lemma~\ref{lem:2x2_reduction} dichotomy, the Leibniz/Euler bounds on $(0, 1)$, the variational extremizer $\mu_*$, the algebraic constants $Q(3/2)$ and $c^*_{\mathrm{sym}}(3)$, the global unimodality ($\partial_{ss} R \le -6.521 < 0$) and Envelope MVT proof on $[2, 5/2] \times [0, 1]$ enclosing $(p_c, t_c)$ in \eqref{eq:pc_val} with $\partial_p R_p(1/2, s^2) \ge 0.002559 > 0$ across $[p_{\mathrm{lo}}, 5/2] \times [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$, the asymptotic constant $(2e)^{-1/2}$, and the single-function blowup tables for $x/(1+x)$ and $\min(x, 1)$, emitting deterministic outward-rounded enclosures in \texttt{artifacts/certificates.json}.

@@ -39,7 +39,6 @@
     "variational_extremizer_mu_star_verified": true
   },
   "theorem3": {
-    "M_sym_at_p_lo_max_hi": "1.0",
     "M_sym_dlog_on_227_to_230_min_lo": "0.002085455348623853",
     "M_sym_dlog_on_2_to_202_max_hi": "-0.001555220370364347",
     "M_sym_on_202_to_227_max_hi": "0.9999770653688359",
@@ -55,10 +54,16 @@
     },
     "R_at_23_10_lo": "1.00005208111705671000",
     "R_at_p_hi_s_hat_minus_1_lo": "2.03819588504e-33",
+    "box_counts": {
+      "dRdp_boxes": 400,
+      "envelope_MVT_boxes": 50,
+      "mid_M_p_boxes": 600
+    },
     "dRdp_on_pc_to_5_2_x_sc_box_min_lo": "0.002559108748676398",
     "global_concavity_d2Rds2_max_hi": "-6.521785486487903",
     "global_unimodality_H_left_min_lo": "0.2499576393538484",
     "global_unimodality_H_right_max_hi": "-0.2716780883307745",
+    "one_minus_M_sym_at_p_lo_min_lo": "1.08907459886e-33",
     "p3_c_sym": {
       "hi": "1.0099580524203049870298662042",
       "lo": "1.0099580524203049870298662041"
