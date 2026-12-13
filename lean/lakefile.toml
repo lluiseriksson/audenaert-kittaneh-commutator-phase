@@ -1,0 +1,6 @@
+name = "audenaert-kittaneh-commutator"
+version = "1.0.0"
+defaultTargets = ["AudenaertKittanehCommutator"]
+
+[[lean_lib]]
+name = "AudenaertKittanehCommutator"
