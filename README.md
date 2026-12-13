@@ -1,8 +1,8 @@
-# Phase Structure, Fractional Operator Layer Cake Identity, Exact Large-p Asymptotics, and Single-Function Obstructions for the Audenaert-Kittaneh Generalized Commutator Conjecture
+# Phase Structure, Fractional Layer Cake Bounds, Large-p Asymptotics, and Single-Function Obstructions for the Audenaert-Kittaneh Commutator Inequality
 
 **Author:** Lluis Eriksson (`editor@airr.science`) — Independent Researcher, Östersund, Sweden  
 **License:** Manuscript CC-BY-4.0 | Code & Lean 4 formalization MIT  
-**Release:** `v1.1.0`
+**Release:** `v1.1.1`
 
 ## Overview
 

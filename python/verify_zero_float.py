@@ -266,11 +266,42 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
         )
 
     def d2R_ds2_iv(pv: mp.iv.mpf, sv: mp.iv.mpf) -> mp.iv.mpf:
+        # Exact derivative: g(s) = sqrt(1-s^2)*D(s) =>
+        # g''(s) = (1-s^2)^(-3/2) * [ (1-s^2)^2 * D''(s) - 2*s*(1-s^2)*D'(s) - D(s) ]
         D0 = iv.power(1 + sv, pv) - iv.power(1 - sv, pv)
         D1 = pv * (iv.power(1 + sv, pv - 1) + iv.power(1 - sv, pv - 1))
         D2 = pv * (pv - 1) * (iv.power(1 + sv, pv - 2) - iv.power(1 - sv, pv - 2))
         om = 1 - sv * sv
-        return pref_iv(pv) * (om * om * D2 - 3 * sv * om * D1 - D0) / (om * iv.sqrt(om))
+        return pref_iv(pv) * (om * om * D2 - 2 * sv * om * D1 - D0) / (om * iv.sqrt(om))
+
+    # Symbolic self-verification of H_ds, d2R_ds2, and dlogR_dp against SymPy differentiation!
+    # Express (1+s)^p = (1+s)^2 * A, (1-s)^p = (1-s)^2 * B with abstract symbols A=(1+s)^(p-2), B=(1-s)^(p-2)
+    s_sym = sp.Symbol("s", positive=True)
+    A_sym, B_sym = sp.symbols("A_pow B_pow", positive=True)
+    pref_sym = (p_s + 1) / (2 ** (p_s + 1) - 2)
+    D0_sym = (1 + s_sym) ** p_s - (1 - s_sym) ** p_s
+    D1_sym = p_s * ((1 + s_sym) ** (p_s - 1) + (1 - s_sym) ** (p_s - 1))
+    D2_sym = p_s * (p_s - 1) * ((1 + s_sym) ** (p_s - 2) - (1 - s_sym) ** (p_s - 2))
+    om_sym = 1 - s_sym**2
+    R_sym = pref_sym * sp.sqrt(om_sym) * D0_sym
+    H_sym = p_s * om_sym * ((1 + s_sym) ** (p_s - 1) + (1 - s_sym) ** (p_s - 1)) - s_sym * D0_sym
+    d2R_sym = pref_sym * (om_sym**2 * D2_sym - 2 * s_sym * om_sym * D1_sym - D0_sym) / (om_sym * sp.sqrt(om_sym))
+    dlogR_sym = (
+        1 / (p_s + 1)
+        - (2 ** (p_s + 1) * sp.log(2)) / (2 ** (p_s + 1) - 2)
+        + ((1 + s_sym) ** p_s * sp.log(1 + s_sym) - (1 - s_sym) ** p_s * sp.log(1 - s_sym)) / D0_sym
+    )
+    subs_pow = {
+        (1 + s_sym) ** p_s: (1 + s_sym) ** 2 * A_sym,
+        (1 + s_sym) ** (p_s - 1): (1 + s_sym) * A_sym,
+        (1 + s_sym) ** (p_s - 2): A_sym,
+        (1 - s_sym) ** p_s: (1 - s_sym) ** 2 * B_sym,
+        (1 - s_sym) ** (p_s - 1): (1 - s_sym) * B_sym,
+        (1 - s_sym) ** (p_s - 2): B_sym,
+    }
+    assert sp.simplify((sp.diff(R_sym, s_sym) - pref_sym * H_sym / sp.sqrt(om_sym)).subs(subs_pow)) == 0
+    assert sp.simplify((sp.diff(R_sym, s_sym, 2) - d2R_sym).subs(subs_pow)) == 0
+    assert sp.simplify((sp.diff(sp.log(R_sym), p_s) - dlogR_sym).subs(subs_pow)) == 0
 
     def dlogR_dp_iv(pv: mp.iv.mpf, sv: mp.iv.mpf) -> mp.iv.mpf:
         two_p1 = iv.power(2, pv + 1)
@@ -462,6 +493,7 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
         "O_a2_rational_root": "5/2",
         "global_unimodality_H_left_min_lo": mp.nstr(min_H_left, 16),
         "global_unimodality_H_right_max_hi": mp.nstr(max_H_right, 16),
+        "symbolic_derivatives_verified": True,
         "global_concavity_d2Rds2_max_hi": mp.nstr(max_d2R_ds2, 16),
         "M_sym_dlog_on_2_to_202_max_hi": mp.nstr(max_dlog_2_to_202, 16),
         "M_sym_on_202_to_227_max_hi": mp.nstr(max_M_sym_mid, 16),

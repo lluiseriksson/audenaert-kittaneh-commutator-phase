@@ -338,10 +338,19 @@ def test_reentrant_window_critical_exponent_p_c() -> None:
     p_c_hi = mp.mpf(t3["p_c_rational_hi"])
     t_c = float(t3["t_c_certified"]["lo"])
     assert mp.mpf("2.283732818") < p_c_lo < p_c_hi < mp.mpf("2.283732819")
-    # Global unimodality & Envelope MVT keys certified
+    # Global unimodality & Envelope MVT keys certified (including exact d2R/ds2 formula check)
+    assert t3["symbolic_derivatives_verified"] is True
     assert float(t3["global_unimodality_H_left_min_lo"]) > 0.2
     assert float(t3["global_unimodality_H_right_max_hi"]) < -0.2
-    assert float(t3["global_concavity_d2Rds2_max_hi"]) < -8.0
+    assert float(t3["global_concavity_d2Rds2_max_hi"]) < -6.0
+    # Cross-check exact d2R/ds2 at p=2, s=0.68 against finite difference (true value ~ -7.15995)
+    def r_sym_s(p_v: float, s_v: float) -> float:
+        return ((p_v + 1.0) / (2.0 ** (p_v + 1.0) - 2.0)) * math.sqrt(1.0 - s_v * s_v) * ((1.0 + s_v) ** p_v - (1.0 - s_v) ** p_v)
+
+    eps_fd = 1e-5
+    for p_chk, s_chk in [(2.0, 0.68), (2.5, 0.68), (2.25, 0.71)]:
+        fd2 = (r_sym_s(p_chk, s_chk + eps_fd) - 2.0 * r_sym_s(p_chk, s_chk) + r_sym_s(p_chk, s_chk - eps_fd)) / (eps_fd**2)
+        assert fd2 <= float(t3["global_concavity_d2Rds2_max_hi"]) + 1e-3
     assert float(t3["M_sym_dlog_on_2_to_202_max_hi"]) < 0.0
     assert float(t3["M_sym_on_202_to_227_max_hi"]) < 1.0
     assert float(t3["M_sym_dlog_on_227_to_230_min_lo"]) > 0.0
