@@ -39,6 +39,7 @@
     "variational_extremizer_mu_star_verified": true
   },
   "theorem3": {
+    "M_sym_at_p_lo_max_hi": "1.0",
     "M_sym_dlog_on_227_to_230_min_lo": "0.002085455348623853",
     "M_sym_dlog_on_2_to_202_max_hi": "-0.001555220370364347",
     "M_sym_on_202_to_227_max_hi": "0.9999770653688359",

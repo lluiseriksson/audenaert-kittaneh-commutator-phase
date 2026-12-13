@@ -392,12 +392,12 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
         val_m = R_s_iv(pm_iv, iv.mpf([sLm, sRm]))
         sL, sR = bracket_s_star(mp.mpf(pa_iv.a), mp.mpf(pb_iv.b), 25)
         deriv = dR_dp_iv(iv.mpf([pa_iv.a, pb_iv.b]), iv.mpf([sL, sR]))
-        max_abs_d = max(abs(mp.mpf(deriv.a)), abs(mp.mpf(deriv.b)))
+        max_abs_d_iv = iv.mpf([0, max(abs(mp.mpf(deriv.a)), abs(mp.mpf(deriv.b)))])
         half_w = iv_from_frac((pb_f - pa_f) / 2)
-        upper = mp.mpf(val_m.b) + mp.mpf(half_w.b) * max_abs_d
-        assert upper < 1
-        if upper > max_M_sym_mid:
-            max_M_sym_mid = upper
+        upper_iv = val_m + half_w * max_abs_d_iv
+        assert mp.mpf(upper_iv.b) < 1
+        if mp.mpf(upper_iv.b) > max_M_sym_mid:
+            max_M_sym_mid = mp.mpf(upper_iv.b)
 
     # Step 5: M_sym'(p)/M_sym(p) > 0 on [2.27, 2.30] -> UNIQUE crossing p_c in (2.27, 2.30)
     min_dlog_227_to_230 = mp.mpf("100")
@@ -503,6 +503,7 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
         "s_c_certified": iv_enclosure(s_c_box, 29),
         "t_c_certified": iv_enclosure(t_c_box, 29),
         "s_hat_rational_witness": _format_scaled_int(int(mp.nint(s_cur * scale30)), 30),
+        "M_sym_at_p_lo_max_hi": mp.nstr(mp.mpf(m_plo_iv.b), 20),
         "R_at_p_hi_s_hat_minus_1_lo": mp.nstr(mp.mpf(r_phi_rat_iv.a) - 1, 12),
         "R_at_23_10_lo": iv_enclosure(r_23_10, 20)["lo"],
         "dRdp_on_pc_to_5_2_x_sc_box_min_lo": mp.nstr(min_dRdp_lo, 16),

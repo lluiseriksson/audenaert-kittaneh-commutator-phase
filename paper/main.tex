@@ -56,7 +56,7 @@ Using this representation together with an alternating-series Leibniz comparison
 \[
 1 \le c^*(p) \le \frac{\sin(\pi p)}{\pi p(1 - p)} \le \frac{4}{\pi} \approx 1.2732 \qquad (0 < p < 1),
 \]
-with $\lim_{p \to 0^+} c^*(p) = \lim_{p \to 1^-} c^*(p) = 1$. As a direct physical consequence, binary quantum ensembles satisfy dimension-free small incremental mixing for Tsallis entropies $S_q(\rho) = (1 - \Tr \rho^q)/(q-1)$ across all $q = p + 1 \in (1, 2]$. Moreover, for any rank-one $A = a|\psi\rangle\langle\psi|$ and arbitrary $B \in \cS_1(\cH)_+$ in any dimension, Weyl interlacing reduces the fractional layer cake integral to a convex-curve functional obeying the exact bound $\mathcal{J}_p^0[\mu] \le 1$, yielding $\|[B, (A+B)^p]\|_1 \le a b^p$ for all $a > 0$ and $\limsup_{a \to 0^+} \|[B, (A+B)^p]\|_1 / T_p(a, b) \le 1$.
+with $\lim_{p \to 0^+} c^*(p) = \lim_{p \to 1^-} c^*(p) = 1$. As a direct physical consequence, binary quantum ensembles satisfy dimension-free small incremental mixing for Tsallis entropies $S_q(\rho) = (1 - \Tr \rho^q)/(q-1)$ across all $q = p + 1 \in (1, 2]$. Moreover, for any rank-one $A = a|\psi\rangle\langle\psi|$ and arbitrary $B \in \cS_1(\cH)_+$ in any dimension, the min-max theorem reduces the fractional layer cake integral to a convex-curve functional obeying the exact bound $\mathcal{J}_p^0[\mu] \le 1$, yielding $\|[B, (A+B)^p]\|_1 \le a b^p$ for all $a > 0$ and $\limsup_{a \to 0^+} \|[B, (A+B)^p]\|_1 / T_p(a, b) \le 1$.
 
 Second, we refute $c^*(p) = 1$ unconditionally on $(1, 2)$ (via an exact leading term $(\frac{1}{p+1} - 2^{-p})a^p > 0$ and the explicit $2 \times 2$ real rank-one witness at $p = 3/2$ giving $Q(3/2) = \frac{5(9+4\sqrt{2})\sqrt{2-\sqrt{2}}}{56} \approx 1.001596 > 1$) and on $(p_c, \infty)$, where $p_c \approx 2.283732818340773866$ is the unique crossing of unity on the symmetric rank-one branch $a = b = 1/2$ (certified globally via 65-digit interval unimodality and envelope bounds, establishing $\max_{t \in (0,1)} R_p(1/2, t) < 1$ for all $p \in (2, p_c)$ and $\inf\{p > 2 : c^*(p) > 1\} \in [2, p_c]$, while the $a \to 0^+$ branch crosses at the rational threshold $p = 5/2$). At $p = 3$ we obtain the closed-form symmetric lower bound $c^*_{\mathrm{sym}}(3) = \frac{(21+\sqrt{57})\sqrt{14\sqrt{57}-90}}{112} \approx 1.009958 > 1$ (with rational witness $t = 9/16$ giving squared ratio $204687/200704 > 1$) and universal upper bound $c^*(3) \le 4/3$.
 
@@ -100,7 +100,7 @@ The purpose of this paper is to establish the global finiteness, refutation, and
 \begin{table}[ht]
 \centering
 \scriptsize
-\setlength{\tabcolsep}{2.8pt}
+\setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Regime & Fixed $d = 2$ ($c^*_2(p)$) & All $d \ge 1$ ($c^*(p)$) & Structural mechanism \\
@@ -114,7 +114,7 @@ $p = 1$ & $1$ & $1$ \cite{audenaertkittaneh2012} & Exact submultiplicative bound
 $1 < p < 2$ & $> 1$ (refuted) & $> 1$, finite & Term $(\frac{1}{p+1}-2^{-p})a^p > 0$ (Thm.~\ref{thm:refutation}) \\
 $p = 2$ & $1$ & $1$ \cite{audenaertkittaneh2012} & Exact quadratic expansion \\
 $2 < p < p_c$ & $M_{\mathrm{sym}}(p) < 1$; rays $< 1$ & Finite; threshold in $[2, p_c]$ & Certified sub-unitary sym.\ slice \\
-$p \ge p_c$ & $= 1$ at $p_c$; $> 1$ for $p > p_c$ & $> 1$ ($p > p_c$), $\sim (2e)^{-1/2}\sqrt{p}$ & Crossing at $p_c \approx 2.28373$; Thm.~\ref{thm:asymp} \\
+$p \ge p_c$ & $M_{\mathrm{sym}}(p_c) = 1$; $c^*_2(p) > 1$ ($p > p_c$) & $> 1$ ($p > p_c$), $\sim (2e)^{-1/2}\sqrt{p}$ & Crossing at $p_c \approx 2.28373$; Thm.~\ref{thm:asymp} \\
 \bottomrule
 \end{tabular}
 \caption{Phase structure of the Audenaert--Kittaneh constant $c^*(p)$ for $f_p(x) = x^p$ ($p > -1$, $p \ne 0$) and $f_0(x) = \log x$.}
@@ -151,7 +151,7 @@ Hence $1 \le c^*(p) \le C_p \le \frac{4}{\pi} \approx 1.27323954$, with $\lim_{p
 \end{equation}
 where $S_q(a, b) = (1 - a^q - b^q)/(q - 1)$ is the binary Tsallis entropy.
 \item \emph{Universal finiteness for all $p > 0$.} For every $p > 0$, $1 \le c^*(p) \le \frac{p+1}{2(1 - 2^{-p})} < \infty$.
-\item \emph{Exact small-$a$ bound for arbitrary rank-one $A$ and variational extremizer.} For every nonincreasing convex function $\mu: [0, \infty) \to \R$ with $\mu(0) \le 1$ and $\mu' = -q \in [-1, 0]$ a.e.\ (setting $r(\tau) = \mu(\tau) + \tau q(\tau)$),
+\item \emph{Exact small-$a$ bound for arbitrary rank-one $A$ and variational extremizer.} For every nonincreasing convex function $\mu: [0, \infty) \to \R$ with $\mu(0) \le 1$ and $\mu' = -q \in [-1, 0]$ a.e.\ (setting $r(\tau) = \mu(\tau) + \tau q(\tau) \in [0, 1]$ on $\{\tau : \mu(\tau) > 0\}$, with the integrand taken to vanish where $\mu(\tau) \le 0$),
 \begin{equation}\label{eq:variational_sharp}
 \mathcal{J}_p^0[\mu] := \frac{\sin(\pi p)}{\pi} \int_0^\infty \frac{\mu(\tau)_+^p}{\tau^p} \cdot 2 \min\!\Bigl(\sqrt{q(1-q)},\; \frac{1}{\tau}\sqrt{r(1-r)}\Bigr)\,d\tau \le 1,
 \end{equation}
@@ -159,11 +159,11 @@ with exact equality attained by $\mu_*(\tau) = \frac{1 - \tau + \sqrt{1+\tau^2}}
 \begin{equation}\label{eq:rank1_small_a_exact}
 \bigl\|[B, (A + B)^p]\bigr\|_1 \le a\, b^p\,\mathcal{J}_p^0[\mu] \le a\, b^p \qquad (\forall a > 0),
 \end{equation}
-and therefore $\limsup_{a \to 0^+} \|[B, (A + B)^p]\|_1 / T_p(a, b) \le 1$ in arbitrary dimension.
+and therefore $\limsup_{a \to 0^+} \|[B, (A + B)^p]\|_1 / T_p(a, b) \le 1$ in arbitrary dimension (at fixed $B$).
 \end{enumerate}
 \end{theorem}
 
-\begin{theorem}[Refutation on $(1, 2) \cup (p_c, \infty)$ and Symmetric Sub-Unitary Window {$[2, p_c]$}]\label{thm:refutation}
+\begin{theorem}[Refutation on $(1, 2) \cup (p_c, \infty)$ and Symmetric Sub-Unitary Window {$[2, p_c)$}]\label{thm:refutation}
 \mbox{}
 \begin{enumerate}[label=(\alph*)]
 \item \emph{Complete refutation on $(1, 2)$.} For every $p \in (1, 2)$, we have $c^*(p) > 1$ strictly. More precisely, for rank-one $2 \times 2$ real positive matrices $A = a|u\rangle\langle u|$ and $B = (1-a)|v\rangle\langle v|$ with overlap $|\langle u|v\rangle|^2 = t$, the commutator ratio $R_p(a, t) := \|[B, (A+B)^p]\|_1 / T_p(a, 1-a)$ satisfies
@@ -178,7 +178,7 @@ c^*(3/2) \ge Q(3/2) = \frac{5(9 + 4\sqrt{2})\sqrt{2 - \sqrt{2}}}{56} \approx 1.0
 \begin{equation}\label{eq:o_a2_expansion}
 R_p\!\left(a, \tfrac{1}{2} + \alpha a\right) = 1 + \left(\frac{p(2p - 5)}{24} - 2\left(\alpha - \frac{p - 2}{4}\right)^2\right) a^2 + O\!\left(a^{\min(3, p)}\right).
 \end{equation}
-Thus along each ray $t = \frac{1}{2} + \alpha a$, the $a \to 0^+$ regime stays strictly below $1$ for sufficiently small $a > 0$ when $p \in (2, 5/2)$ and exceeds $1$ for all $p > 5/2$. On the symmetric rank-one branch $a = b = 1/2$, the function $t \mapsto R_p(1/2, t)$ is globally unimodal on $(0, 1)$ for every $p \in [2, 5/2]$, and $M_{\mathrm{sym}}(p) := \max_{t \in (0, 1)} R_p(1/2, t)$ satisfies $M_{\mathrm{sym}}(p) < 1$ for every $p \in (2, p_c)$ and $M_{\mathrm{sym}}(p) > 1$ for every $p \in (p_c, 5/2]$, crossing unity at the unique critical exponent
+Thus along each ray $t = \frac{1}{2} + \alpha a$, the $a \to 0^+$ regime stays strictly below $1$ for sufficiently small $a > 0$ when $p \in (2, 5/2)$, while for every $p > 5/2$ the optimal ray $\alpha = \frac{p-2}{4}$ strictly exceeds $1$ for sufficiently small $a > 0$. On the symmetric rank-one branch $a = b = 1/2$, the function $t \mapsto R_p(1/2, t)$ is globally unimodal on $(0, 1)$ for every $p \in [2, 5/2]$, and $M_{\mathrm{sym}}(p) := \max_{t \in (0, 1)} R_p(1/2, t)$ satisfies $M_{\mathrm{sym}}(p) < 1$ for every $p \in (2, p_c)$ and $M_{\mathrm{sym}}(p) > 1$ for every $p \in (p_c, 5/2]$, crossing unity at the unique critical exponent
 \begin{equation}\label{eq:pc_val}
 p_c \in [2.283732818340773866234917352386,\, 2.283732818340773866234917352387],
 \end{equation}
@@ -262,7 +262,7 @@ Let $A, B \in M_2(\C)_+$ with $a = \Tr A > 0$, $b = \Tr B > 0$, $a + b = 1$, and
 \begin{equation}\label{eq:2x2_exact}
 \bigl\|[B, f(S)]\bigr\|_1 \le 2\sqrt{\lambda_1 \lambda_2 (\lambda_1 - b)(b - \lambda_2)}\,\frac{|f(\lambda_1) - f(\lambda_2)|}{\lambda_1 - \lambda_2},
 \end{equation}
-with equality attained precisely when $\rank(A) = \rank(B) = 1$, i.e., $A = a|u\rangle\langle u|$, $B = b|v\rangle\langle v|$ with $|\langle u|v\rangle|^2 = t = 1 - \lambda_1 \lambda_2 / (a b)$.
+with equality attained (whenever $f(\lambda_1) \ne f(\lambda_2)$) precisely when $\rank(A) = \rank(B) = 1$, i.e., $A = a|u\rangle\langle u|$, $B = b|v\rangle\langle v|$ with $|\langle u|v\rangle|^2 = t = 1 - \lambda_1 \lambda_2 / (a b)$.
 \item Unconditionally, for any rank-one pair $A = a|u\rangle\langle u|$, $B = b|v\rangle\langle v|$ in $M_2(\C)_+$ with $a + b = 1$ and $|\langle u|v\rangle|^2 = t \in (0, 1)$,
 \begin{equation}\label{eq:rk1_formula}
 \bigl\|[B, f(A+B)]\bigr\|_1 = 2 a b \sqrt{t(1 - t)}\,\frac{|f(\lambda_1) - f(\lambda_2)|}{\lambda_1 - \lambda_2}.
@@ -287,7 +287,7 @@ Thus $b/2 < b_1^* < (\lambda_1 - \lambda_2 + b)/2$, so $q_1$ is strictly decreas
 \section{Proof of the Fractional Operator Layer Cake Identity (Theorem 1.1)}
 
 \begin{proof}[Proof of Theorem~\ref{thm:layercake}]
-We first assume that $A, B \in \cS_1(\cH)_+$ act on a finite-dimensional Hilbert space, and then extend to infinite-dimensional separable $\cH$ by finite-rank approximation. Note that for every $\lambda > 0$ and $\tau \in [0, 1]$, $B + \tau A + \lambda I \ge \lambda I > 0$ is strictly positive even when $B$ is singular.
+We first assume that $A, B \in \cS_1(\cH)_+$ act on a finite-dimensional Hilbert space with $B > 0$ strictly positive (so that $S_\tau := B + \tau A > 0$ along $\tau \in [0, 1]$, ensuring Fr\'echet differentiability of $S \mapsto S^p$), and then remove both the strict-positivity and finite-dimension restrictions by norm continuity and finite-rank approximation.
 
 Recall the standard L\"owner integral representation for $x^p$ ($0 < p < 1$) and its Fr\'echet derivative at $S > 0$ in direction $T \ge 0$:
 \begin{equation}\label{eq:loewner_frechet}
@@ -325,7 +325,7 @@ For every self-adjoint operator $M$ and $s > 0$, the spectral theorem gives the 
 \[
 \int_0^\infty p \lambda^{p-1} \mathbf{1}_{\{M > s \lambda I\}}\,d\lambda = s^{-p} M_+^p.
 \]
-Applying this to $M = A - s B$ produces \eqref{eq:frac_layercake} in every finite dimension (including singular $B \ge 0$, since all integrals converge absolutely in operator norm via $\|(A - s B)_+^p\|_\infty \le \|A\|_\infty^p$ and $\int_0^\infty \frac{ds}{s^p(1+s)} = \frac{\pi}{\sin(\pi p)} < \infty$).
+Applying this to $M = A - s B$ produces \eqref{eq:frac_layercake} for finite-dimensional $B > 0$. For singular finite-dimensional $B \ge 0$, replace $B$ by $B_\varepsilon = B + \varepsilon I$ ($\varepsilon > 0$); since $\|(A - s B_\varepsilon)_+^p\|_\infty \le \|A\|_\infty^p$, $X \mapsto X_+^p$ is norm-continuous, and $\int_0^\infty \frac{ds}{s^p(1+s)} = \frac{\pi}{\sin(\pi p)} < \infty$, Bochner dominated convergence passes \eqref{eq:frac_layercake} to $\varepsilon \downarrow 0$ in operator norm (and hence in $\cS_1$).
 
 For infinite-dimensional separable $\cH$ with $A, B \in \cS_1(\cH)_+$, let $P_n$ be an increasing sequence of finite-rank projections converging strongly to $I$, and set $A_n = P_n A P_n$, $B_n = P_n B P_n$. Since $A, B$ are trace class (hence compact), $A_n \to A$ and $B_n \to B$ in $\cS_1(\cH)$ and therefore in operator norm. Thus $(A_n + B_n)^p - B_n^p \to (A + B)^p - B^p$ in operator norm, while for each $s > 0$, $(A_n - s B_n)_+^p \to (A - s B)_+^p$ in operator norm with uniform domination $\|(A_n - s B_n)_+^p\|_\infty \le \|A_n\|_\infty^p \le \|A\|_\infty^p$. By Bochner dominated convergence in $\B(\cH)$, \eqref{eq:frac_layercake} holds in operator norm. Whenever $A^p \in \cS_1(\cH)$, Weyl's eigenvalue inequality $\lambda_j((A_n - s B_n)_+)^p \le \lambda_j(A_n)^p \le \lambda_j(A)^p$ implies $\Tr((A_n - s B_n)_+^p) \to \Tr((A - s B)_+^p)$ by dominated convergence on eigenvalues; because positive operators satisfy $|X| = |X^*| = X$ and norm convergence implies strong convergence, Gr\"umm's convergence theorem \cite[Theorem~2.19]{simon2005} gives $(A_n - s B_n)_+^p \to (A - s B)_+^p$ in $\cS_1(\cH)$ pointwise in $s$ (and likewise continuity of $s \mapsto (A - s B)_+^p$ in $\cS_1(\cH)$, hence Bochner measurability) with uniform trace-norm bound $\Tr(A^p)$, establishing \eqref{eq:frac_layercake} in $\cS_1(\cH)$. Finally, for arbitrary $A, B \in \cS_1(\cH)_+$ (without assuming $A^p \in \cS_1(\cH)$), the linear map $X \mapsto [B, X]$ is bounded from $\B(\cH)$ to $\cS_1(\cH)$ with norm at most $2\|B\|_1$; applying it directly to the $\B(\cH)$-Bochner integral \eqref{eq:frac_layercake} and noting $[B, B^p] = 0$ yields \eqref{eq:frac_comm} in $\cS_1(\cH)$ immediately.
 \end{proof}
@@ -337,7 +337,7 @@ For infinite-dimensional separable $\cH$ with $A, B \in \cS_1(\cH)_+$, let $P_n$
 \begin{proof}[Proof of Theorem~\ref{thm:sublinear}(a)--(b)]
 Since $[B, (A+B)^p] = -[A, (A+B)^p]$, the inequality \eqref{eq:sublinear_bound} is symmetric in $A$ and $B$. Without loss of generality assume $0 < a \le b$, and by homogeneity of degree $p + 1$ normalize $b = 1$, writing $x := a/b \in (0, 1]$, $A = x \rho$, $B = \sigma$ with $\Tr \rho = \Tr \sigma = 1$.
 
-From \eqref{eq:frac_comm} (substituting $s = x t$ and expanding $(\rho - t\sigma)_+^p = \int_0^\infty p \lambda^{p-1} P_{t,\lambda}\,d\lambda$ via the scalar layer cake identity, where $P_{t,\lambda} := \mathbf{1}_{\{\rho - t \sigma > t \lambda I\}}$, valid in arbitrary separable $\cH$ since $X \mapsto [\sigma, X]$ is bounded from $\B(\cH)$ to $\cS_1(\cH)$), we have
+By finite-rank approximation ($A_n = P_n A P_n \to A$, $B_n = P_n B P_n \to B$ in $\cS_1(\cH)$, whence $[B_n, (A_n + B_n)^p] \to [B, (A + B)^p]$ in $\cS_1(\cH)$), it suffices to prove \eqref{eq:sublinear_bound} in finite dimensions. From \eqref{eq:frac_comm} (substituting $s = x t$ and expanding $t^{-p}(\rho - t\sigma)_+^p = \int_0^\infty p \lambda^{p-1} P_{t,\lambda}\,d\lambda$ via the scalar layer cake identity, where $P_{t,\lambda} := \mathbf{1}_{\{\rho - t \sigma > t \lambda I\}}$), we have
 \begin{equation}\label{eq:double_int_comm}
 \bigl[B, (A + B)^p\bigr] = \frac{p \sin(\pi p)}{\pi}\, x \int_0^\infty \frac{dt}{1 + x t} \int_0^\infty \lambda^{p-1}\,\bigl[\sigma, P_{t,\lambda}\bigr]\,d\lambda.
 \end{equation}
@@ -410,7 +410,7 @@ since $p^2 + 2p - 2 \ge (4/5)^2 + 8/5 - 2 = 6/25 > 0$ (formalized in Lean as \te
 \end{enumerate}
 This proves \eqref{eq:sublinear_bound}. By Euler's reflection formula, $C_p = \frac{1}{\Gamma(1+p)\Gamma(2-p)}$; strict log-convexity of $\Gamma$ implies that $C_p$ is symmetric about $p = 1/2$ and strictly unimodal on $(0, 1)$, attaining its maximum $C_{1/2} = 4/\pi$ and tending to $1$ as $p \to 0^+$ and $p \to 1^-$. Finally, evaluating \eqref{eq:rk1_formula} at $t = 1/2$ as $a \to 0^+$ yields $\lim_{a \to 0^+} R_p(a, 1/2) = 1$, establishing $c^*(p) \ge 1$ for all $p > 0$.
 
-For part (b), let $q = p + 1 \in (1, 2]$, $A = a\rho_1$, $B = b\rho_2$ ($a + b = 1$), and $\bar{\rho}(t) = A + e^{itH} B e^{-itH}$. Differentiating $\Tr(\bar{\rho}(t)^q)$ at $t = 0$ gives
+For part (b), let $q = p + 1 \in (1, 2]$, $A = a\rho_1$, $B = b\rho_2$ ($a + b = 1$), and $\bar{\rho}(t) = A + e^{itH} B e^{-itH}$. Since $t \mapsto \bar{\rho}(t)$ is norm-$C^1$ in $\cS_1(\cH)$ with $\bar{\rho}'(0) = i[H, B]$ and $\rho \mapsto \Tr(\rho^q)$ is Fr\'echet differentiable on $\cS_1(\cH)_+$ for all $q > 1$ (with derivative $q\Tr(\rho^{q-1}\,\cdot\,)$), differentiating $\Tr(\bar{\rho}(t)^q)$ at $t = 0$ gives
 \[
 \left.\frac{d}{dt} S_q(\bar{\rho}(t))\right|_{t=0} = -\frac{q}{q - 1}\Tr\bigl((A+B)^{q-1}\, i[H, B]\bigr) = -\frac{i q}{q - 1}\Tr\bigl(H\,[B, (A+B)^{q-1}]\bigr).
 \]
@@ -534,7 +534,7 @@ The sign of $\partial_s R_p(1/2, s^2)$ coincides with that of $H(p, s) := p(1 - 
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Global unimodality in $s$:} across all $p \in [2, 5/2]$, $H(p, s) \ge 0.24995 > 0$ on $s \in [0, 0.68]$, $H(p, s) \le -0.27167 < 0$ on $s \in [0.75, 1]$, and $\partial_{ss} R_p(1/2, s^2) \le -6.521 < 0$ on $s \in [0.68, 0.75]$. Hence for every $p \in [2, 5/2]$, $s \mapsto R_p(1/2, s^2)$ has a unique global maximizer $s^*(p) \in (0.68, 0.75)$, and $M_{\mathrm{sym}}(p) := R_p(1/2, s^*(p)^2)$ is smooth with Envelope derivative $M_{\mathrm{sym}}'(p) = \partial_p R_p(1/2, s^*(p)^2)$.
 \item \emph{Sub-unitarity on $(2, 2.27]$:} bracketing $s^*(p)$ via sign changes of $H$ certifies $\frac{d}{dp}\log M_{\mathrm{sym}}(p) \le -0.001555 < 0$ throughout $[2, 2.02]$ (so $M_{\mathrm{sym}}(p) < M_{\mathrm{sym}}(2) = 1$ on $(2, 2.02]$), and the Envelope Mean Value Theorem across $50$ subintervals certifies $M_{\mathrm{sym}}(p) \le 0.9999771 < 1$ on $[2.02, 2.27]$.
-\item \emph{Unique crossing $p_c$ and monotonicity to $5/2$:} on $[2.27, 2.30]$, $\frac{d}{dp}\log M_{\mathrm{sym}}(p) \ge 0.002085 > 0$ strictly, proving that $M_{\mathrm{sym}}(p)$ crosses $1$ at a unique point $p_c \in (2.27, 2.30)$. Explicit rational endpoints $p_{\mathrm{lo}}$ and $p_{\mathrm{hi}} = p_{\mathrm{lo}} + 10^{-30}$ (given by the endpoints of \eqref{eq:pc_val}) satisfy $M_{\mathrm{sym}}(p_{\mathrm{lo}}) < 1$ and $R_{p_{\mathrm{hi}}}(1/2, \hat{s}^2) > 1$ at rational $\hat{s} = 0.718230004923367495715427408973$, enclosing $p_c$ in \eqref{eq:pc_val} and $s_c := s^*(p_c) \in [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$. Finally, 400-box 65-digit interval arithmetic certifies $\partial_p R_p(1/2, s^2) \ge 0.002559 > 0$ across the entire rectangle $[p_{\mathrm{lo}}, 5/2] \times [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ (covering the exact critical point $s_c$).
+\item \emph{Unique crossing $p_c$ and monotonicity to $5/2$:} on $[2.27, 2.30]$, $\frac{d}{dp}\log M_{\mathrm{sym}}(p) \ge 0.002085 > 0$ strictly, while $M_{\mathrm{sym}}(2.27) \le 0.9999771 < 1$ and $M_{\mathrm{sym}}(2.30) \ge R_{23/10}(1/2, \hat{s}^2) > 1.000052 > 1$, proving that $M_{\mathrm{sym}}(p)$ crosses $1$ at a unique point $p_c \in (2.27, 2.30)$. Explicit rational endpoints $p_{\mathrm{lo}}$ and $p_{\mathrm{hi}} = p_{\mathrm{lo}} + 10^{-30}$ (given by the endpoints of \eqref{eq:pc_val}) satisfy $M_{\mathrm{sym}}(p_{\mathrm{lo}}) < 1$ (certified in \texttt{certificates.json}) and $R_{p_{\mathrm{hi}}}(1/2, \hat{s}^2) > 1$ at rational $\hat{s} = 0.718230004923367495715427408973$, enclosing $p_c$ in \eqref{eq:pc_val} and $s_c := s^*(p_c) \in [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$. Finally, 400-box 65-digit interval arithmetic certifies $\partial_p R_p(1/2, s^2) \ge 0.002559 > 0$ across the entire rectangle $[p_{\mathrm{lo}}, 5/2] \times [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$ (covering the exact critical point $s_c$).
 \end{enumerate}
 Therefore $M_{\mathrm{sym}}(p) < 1$ for every $p \in (2, p_c)$, while $M_{\mathrm{sym}}(p) \ge R_p(1/2, s_c^2) > R_{p_c}(1/2, s_c^2) = 1$ for every $p \in (p_c, 5/2]$. Combined with the $a \to 0^+$ refutation for $p > 5/2$, this proves $c^*(p) > 1$ unconditionally for all $p \in (p_c, \infty)$ and $\inf\{p > 2 : c^*(p) > 1\} \in [2, p_c]$.
 
@@ -585,7 +585,7 @@ If $a \le \frac{1}{p+1}$, then Lemma~\ref{lem:var} gives $\|[B, S^p]\|_1 = \|[A,
 \[
 \bigl\|[B, S^p]\bigr\|_1 \le \lambda_1^p\,\bigl\|[B, P_1]\bigr\|_1 + \bigl\|[B, Q S^p Q]\bigr\|_1.
 \]
-The remainder satisfies $\|[B, Q S^p Q]\|_1 \le a (\frac{2\log p}{p})^p$, contributing at most $4(p+1)(\frac{2\log p}{p})^p = o(1)$ to the ratio. For the main term, set $x := \Tr(Q B) \ge 0$ and $y := \Tr(Q A) \ge 0$, so $x + y = \Tr(Q S) = 1 - \lambda_1$. Since $\Tr(P_1 B) \le b$ and $\Tr(P_1 A) \le a$, Lemma~\ref{lem:var} applied to both $B$ and $A$ yields
+The remainder satisfies $\|[B, Q S^p Q]\|_1 \le a (\frac{2\log p}{p})^p \le \frac{1}{2}(\frac{2\log p}{p})^p$, contributing at most $2(p+1)(\frac{2\log p}{p})^p = o(1)$ to the ratio. For the main term, set $x := \Tr(Q B) \ge 0$ and $y := \Tr(Q A) \ge 0$, so $x + y = \Tr(Q S) = 1 - \lambda_1$. Since $\Tr(P_1 B) \le b$ and $\Tr(P_1 A) \le a$, Lemma~\ref{lem:var} applied to both $B$ and $A$ yields
 \[
 \bigl\|[B, P_1]\bigr\|_1 \le 2\min\!\bigl(\sqrt{b x},\; \sqrt{a y}\bigr).
 \]
@@ -607,7 +607,7 @@ We now distinguish two subcases for $a \in (\frac{1}{p+1}, \frac{1}{2}]$:
 \end{itemize}
 Combining all cases gives the explicit non-asymptotic upper bound for every $p \ge 16$,
 \[
-c^*(p) \le \max\!\left(4,\; \frac{8(p+1)\sqrt{\log p}}{\sqrt{2}\,p},\; \frac{p + 1}{1 - p^{-1} - 2^{-p-1}}\frac{e^{-p/(2p+1)}}{\sqrt{2p+1}}\right) + 4(p+1)\!\left(\frac{2\log p}{p}\right)^p,
+c^*(p) \le \max\!\left(4,\; \frac{8(p+1)\sqrt{\log p}}{\sqrt{2}\,p},\; \frac{p + 1}{1 - p^{-1} - 2^{-p-1}}\frac{e^{-p/(2p+1)}}{\sqrt{2p+1}}\right) + 2(p+1)\!\left(\frac{2\log p}{p}\right)^p,
 \]
 whence $\limsup_{p \to \infty} c^*(p)/\sqrt{p} \le \frac{1}{\sqrt{2e}}$, completing the proof of \eqref{eq:large_p_law}.
 \end{proof}
@@ -683,7 +683,7 @@ Second, consider the concave increasing hinge $h_s(x) = \min(x, s)$ with $0 < s 
 
 All computational and formal algebraic claims in this paper are backed by a three-layer reproducible verification suite in the public MIT repository
 \begin{center}
-\url{https://github.com/lluiseriksson/audenaert-kittaneh-commutator-phase} \quad (tag \texttt{v1.1.1}):
+\url{https://github.com/lluiseriksson/audenaert-kittaneh-commutator-phase} \quad (tag \texttt{v1.1.2}):
 \end{center}
 \begin{enumerate}
 \item \textbf{Zero-float exact and 65-digit interval verifier (\texttt{python/verify\_\allowbreak{}zero\_\allowbreak{}float.py}):} Verified to have AST hygiene \texttt{(0, 0, 0)} (zero floating-point literals, zero \texttt{float()} calls, zero floating-point numerical libraries). Uses exclusively \texttt{fractions.Fraction}, \texttt{sympy} (including symbolic verification of $\partial_s R$, $\partial_{ss} R$, and $\partial_p \log R$), and 65-digit \texttt{mpmath.iv} interval arithmetic to certify the Lemma~\ref{lem:2x2_reduction} dichotomy, the Leibniz/Euler bounds on $(0, 1)$, the variational extremizer $\mu_*$, the algebraic constants $Q(3/2)$ and $c^*_{\mathrm{sym}}(3)$, the global unimodality ($\partial_{ss} R \le -6.521 < 0$) and Envelope MVT proof on $[2, 5/2] \times [0, 1]$ enclosing $(p_c, t_c)$ in \eqref{eq:pc_val} with $\partial_p R_p(1/2, s^2) \ge 0.002559 > 0$ across $[p_{\mathrm{lo}}, 5/2] \times [s_{\mathrm{lo}}, s_{\mathrm{hi}}]$, the asymptotic constant $(2e)^{-1/2}$, and the single-function blowup tables for $x/(1+x)$ and $\min(x, 1)$, emitting deterministic outward-rounded enclosures in \texttt{artifacts/certificates.json}.
