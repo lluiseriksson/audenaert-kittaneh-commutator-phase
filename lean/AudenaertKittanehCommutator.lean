@@ -140,21 +140,22 @@ theorem p_three_optimal_root_check :
     ∧ (14 * 14 * 57 > 90 * 90) := by
   decide
 
-/-- Exact universal upper bound c*(3) <= 4/3 polynomial identity:
-    4*(2*a^3*b + 3*a^2*b^2 + 2*a*b^3) - 3*(2*a^3*b + 4*a^2*b^2 + 2*a*b^3)
-      = 2*(a^3*b + a*b^3) >= 0. -/
-theorem c_star_three_upper_four_thirds (a b : Int) (ha : 0 <= a) (hb : 0 <= b) :
-    3 * (2 * (a * a * a * b + 2 * (a * a * b * b) + a * b * b * b))
-      <= 4 * (2 * a * a * a * b + 3 * (a * a * b * b) + 2 * a * b * b * b) := by
-  have ha3 : 0 <= a * a * a := Int.mul_nonneg (Int.mul_nonneg ha ha) ha
-  have hb3 : 0 <= b * b * b := Int.mul_nonneg (Int.mul_nonneg hb hb) hb
-  have h1 : 0 <= a * a * a * b := Int.mul_nonneg ha3 hb
-  have h2 : 0 <= a * (b * b * b) := Int.mul_nonneg ha hb3
-  have hdiff :
-      4 * (2 * a * a * a * b + 3 * (a * a * b * b) + 2 * a * b * b * b)
-        - 3 * (2 * (a * a * a * b + 2 * (a * a * b * b) + a * b * b * b))
-      = 2 * (a * a * a * b) + 2 * (a * (b * b * b)) := by
-    grind
+/-- Exact universal upper bound c*(3) <= 8/7 polynomial identity:
+    8*(2*a^3*b + 3*a^2*b^2 + 2*a*b^3) - 7*(2*a^3*b + 4*a^2*b^2 + 2*a*b^3)
+      = 2*a*b*(a - b)^2 >= 0. -/
+theorem c_star_three_upper_eight_sevenths_identity (a b : Int) :
+    8 * (2 * a * a * a * b + 3 * (a * a * b * b) + 2 * a * b * b * b)
+      - 7 * (2 * (a * a * a * b + 2 * (a * a * b * b) + a * b * b * b))
+      = 2 * (a * b * ((a - b) * (a - b))) := by
+  grind
+
+theorem c_star_three_upper_eight_sevenths (a b : Int) (ha : 0 <= a) (hb : 0 <= b) :
+    7 * (2 * (a * a * a * b + 2 * (a * a * b * b) + a * b * b * b))
+      <= 8 * (2 * a * a * a * b + 3 * (a * a * b * b) + 2 * a * b * b * b) := by
+  have hid := c_star_three_upper_eight_sevenths_identity a b
+  have hab : 0 <= a * b := Int.mul_nonneg ha hb
+  have hsq : 0 <= (a - b) * (a - b) := int_sq_nonneg (a - b)
+  have hnn : 0 <= a * b * ((a - b) * (a - b)) := Int.mul_nonneg hab hsq
   omega
 
 /-- Exact completed-square identity for the O(a^2) asymptotic coefficient (p > 2, Theorem 3):
@@ -333,7 +334,7 @@ theorem concave_hinge_obstruction_certs :
 #print axioms refutation_p_three_halves_algebraic
 #print axioms refutation_p_three_rational_witness
 #print axioms p_three_optimal_root_check
-#print axioms c_star_three_upper_four_thirds
+#print axioms c_star_three_upper_eight_sevenths
 #print axioms asymptotic_o_a2_upper_bound
 #print axioms leibniz_k1_pos
 #print axioms leibniz_k2_pos

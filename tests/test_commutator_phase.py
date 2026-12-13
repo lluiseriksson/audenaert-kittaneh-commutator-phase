@@ -318,16 +318,16 @@ def test_refutation_p_three_rational_witness_and_optimal() -> None:
     r_o = _comm_power_ratio(A_o, B_o, 3.0)
     exact = (21.0 + math.sqrt(57.0)) * math.sqrt(14.0 * math.sqrt(57.0) - 90.0) / 112.0
     assert abs(r_o - exact) < 1e-12
-    assert 1.009958 < r_o < 4.0 / 3.0
+    assert 1.009958 < r_o < 8.0 / 7.0
 
 
-def test_p_three_universal_upper_bound_four_thirds() -> None:
+def test_p_three_universal_upper_bound_eight_sevenths() -> None:
     rng = np.random.default_rng(333)
     for d in (2, 3, 4, 5):
         for _ in range(50):
             X = rng.normal(size=(d, d)) + 1j * rng.normal(size=(d, d))
             Y = rng.normal(size=(d, d)) + 1j * rng.normal(size=(d, d))
-            assert _comm_power_ratio(X @ X.conj().T, Y @ Y.conj().T, 3.0) <= 4.0 / 3.0 + 1e-12
+            assert _comm_power_ratio(X @ X.conj().T, Y @ Y.conj().T, 3.0) <= 8.0 / 7.0 + 1e-12
 
 
 def test_reentrant_window_critical_exponent_p_c() -> None:

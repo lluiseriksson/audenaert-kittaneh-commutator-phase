@@ -2,7 +2,7 @@
 
 **Author:** Lluis Eriksson (`editor@airr.science`) — Independent Researcher, Östersund, Sweden  
 **License:** Manuscript CC-BY-4.0 | Code & Lean 4 formalization MIT  
-**Release:** `v1.1.4`
+**Release:** `v1.2.0`
 
 ## Overview
 
@@ -21,7 +21,7 @@ $$\|[B, f(A+B)]\|_1 \le c(f)\,\bigl|F(a+b) - F(a) - F(b)\bigr|, \qquad F(x) = \i
 3. **Theorem 1.3 (Refutation on $(1, 2) \cup (p_c, \infty)$ and Certified Symmetric Sub-Unitary Window $[2, p_c]$):**
    - Unconditional refutation on $(1, 2)$ ($Q(3/2) = \frac{5(9+4\sqrt{2})\sqrt{2-\sqrt{2}}}{56} \approx 1.001596 > 1$).
    - Exact rational $O(a^2)$ threshold $p = 5/2$ and globally certified unique symmetric rank-one crossing $p_c \in [2.283732818340773866234917352386, 2.283732818340773866234917352387]$ (with $M_{\mathrm{sym}}(p) < 1$ on $(2, p_c)$ and $c^*(p) > 1$ on $(p_c, \infty)$).
-   - Exact cubic bounds $c^*_{\mathrm{sym}}(3) = \frac{(21+\sqrt{57})\sqrt{14\sqrt{57}-90}}{112} \approx 1.009958 \le c^*(3) \le 4/3$, with rational witness $t = 9/16$ ($R_3^2 = 204687/200704 > 1$).
+   - Exact cubic bounds $c^*_{\mathrm{sym}}(3) = \frac{(21+\sqrt{57})\sqrt{14\sqrt{57}-90}}{112} \approx 1.009958 \le c^*(3) \le 8/7 \approx 1.1429$, with rational witness $t = 9/16$ ($R_3^2 = 204687/200704 > 1$).
 4. **Theorem 1.4 (Exact All-Dimension Large-p Asymptotics):** $\lim_{p \to \infty} c^*(p)/\sqrt{p} = (2e)^{-1/2}$ with an explicit non-asymptotic upper bound for all $p \ge 16$.
 5. **Theorem 1.5 (Negative-p Blowup and Single-Function Obstructions):**
    - $c^*_{2k}(p) \ge k^{|p|} c^*_2(p) \to \infty$ for all $-1 < p < 0$, while $c^*_2(-1/2) = (1+\sqrt{2})/2$ and $c^*_2(p) \le \frac{8(p+1)}{1-2^p}$ on $(-1/2, 0)$.
@@ -36,6 +36,6 @@ python python/verify_zero_float.py
 # Layer 2: Independent automated test suite (44 tests, zero warnings)
 pytest -W error -v tests/test_commutator_phase.py
 
-# Layer 3: Pure-Init Lean 4.36.0 formalization of exact algebraic cores (29 theorems, 0 sorry, 0 warnings)
+# Layer 3: Pure-Init Lean 4.36.0 formalization of exact algebraic cores (30 theorems, 0 sorry, 0 warnings)
 cd lean && lake build && lean -DwarningAsError=true AudenaertKittanehCommutator.lean
 ```

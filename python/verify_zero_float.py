@@ -486,10 +486,10 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
 
     a_v, b_v = sp.symbols("a b", positive=True)
     diff_p3 = sp.expand(
-        4 * (a_v**3 * b_v + sp.Rational(3, 2) * a_v**2 * b_v**2 + a_v * b_v**3)
-        - 3 * (a_v**3 * b_v + 2 * a_v**2 * b_v**2 + a_v * b_v**3)
+        8 * (a_v**3 * b_v + sp.Rational(3, 2) * a_v**2 * b_v**2 + a_v * b_v**3)
+        - 7 * (a_v**3 * b_v + 2 * a_v**2 * b_v**2 + a_v * b_v**3)
     )
-    assert diff_p3 == a_v**3 * b_v + a_v * b_v**3
+    assert sp.simplify(diff_p3 - a_v * b_v * (a_v - b_v) ** 2) == 0
 
     return {
         "Q_3_2_exact_int_check": {"lhs": 2 * 775**2, "rhs": 1086**2},
@@ -521,7 +521,7 @@ def cert_theorem3_refutation_and_global_pc() -> dict:
         "p3_t_star": iv_enclosure(t3_star, 28),
         "p3_c_sym": iv_enclosure(c3_sym, 28),
         "p3_rational_witness_t_9_16_sq": "204687/200704",
-        "p3_universal_upper_bound": "4/3",
+        "p3_universal_upper_bound": "8/7",
     }
 
 
